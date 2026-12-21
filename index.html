@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Rune-Server ad</title>
+<meta name="claude:search" content="A preview of an advertisement thread for the Muse Old School private server, as it will look on a dark forum, with animated banners, boss showcase cards, boss invocation examples, Seasonal cape renders and flyovers of the home island. The page sets the image host, then copies the finished BBCode for posting. Also known as a forum ad, server advert or thread template.">
+<style>
+@font-face{font-family:"RuneScape";src:url(fonts/runescape.ttf) format("truetype");font-weight:400}
+@font-face{font-family:"RuneScape";src:url(fonts/runescape_bold.ttf) format("truetype");font-weight:700}
+:root{color-scheme:dark;--bg:#0e0818;--panel:#1d1430;--post:#170f27;--line:#3b2b5e;--ink:#f3ecff;--mut:#b3a6cf;--acc:#a970ff;--gold:#eec26a;--osrs:"RuneScape","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--osrs);overflow-x:clip;-webkit-font-smoothing:none;font-smooth:never}
+b,strong{font-weight:700}
+a{color:var(--acc)}
+header{padding:28px max(4vw,16px) 22px;border-bottom:1px solid var(--line);background:#140c22;border-bottom-color:#c9a24a}
+.brand{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.brand img{width:180px;height:auto}
+h1{margin:0 0 6px;font-size:32px;font-weight:700;line-height:1.1;color:var(--gold)}
+header p{margin:0;color:var(--mut);max-width:70ch}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)) auto;gap:12px;align-items:end;margin-top:18px;max-width:1240px}
+label{display:block;font-size:16px;color:var(--mut);margin-bottom:4px}
+input{width:100%;font:16px var(--osrs);padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+input:focus,button:focus{outline:2px solid var(--acc);outline-offset:2px}
+button{font:700 16px var(--osrs);min-height:44px;padding:0 20px;border-radius:6px;border:0;background:var(--acc);color:#14081f;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:16px;color:var(--mut);margin-top:10px}
+main{padding:24px max(4vw,16px) 48px;max-width:1240px}
+.thread{border:1px solid #c9a24a;border-radius:6px;overflow:hidden}
+.ttl{background:#2a1d45;color:var(--gold);padding:10px 14px;font-weight:700}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr)}
+.who{background:var(--panel);padding:16px;border-right:1px solid var(--line);font-size:16px;color:var(--mut)}
+.who b{display:block;color:var(--acc);font-size:16px}
+.av{width:120px;margin:10px 0}.av img{width:100%;height:auto;display:block}
+.body{background:var(--post);padding:18px 22px;overflow-wrap:anywhere;font:15px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:auto;font-smooth:auto}
+.body img{max-width:100%;height:auto;vertical-align:middle}
+.body ul{padding-left:22px}
+.body li{margin:4px 0}
+.c{text-align:center}
+.s1{font-size:10px}.s2{font-size:12px}.s3{font-size:15px}.s4{font-size:18px}.s5{font-size:22px}.s6{font-size:26px}
+details{margin-top:24px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+summary{padding:12px 14px;cursor:pointer;font-weight:700}
+pre{margin:0;padding:14px;overflow-x:auto;font:13px/1.5 Consolas,monospace;white-space:pre-wrap;color:#cfd8dc;border-top:1px solid var(--line)}
+@media(max-width:640px){.row{grid-template-columns:1fr}.who{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}.av{width:72px;margin:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="brand/muse_logo.png" alt="Muse"><h1>Muse ad for Rune-Server</h1></div>
+  <p>The thread below is how the post renders on a dark forum. The images look exactly like this anywhere; the text between them takes on the forum's own font, which this preview imitates. The images are hosted in the public <code>TYeets/muse-media</code> repo, and the address below already points at them: just copy the BBCode.</p>
+  <div class="tools">
+    <div><label for="imgbase">Image folder address</label><input id="imgbase" value="https://raw.githubusercontent.com/TYeets/muse-media/main/images" spellcheck="false"></div>
+    <div><button id="copy" type="button">Copy BBCode</button></div>
+  </div>
+  <p class="note" id="status">Paste it into a new thread in Rune-Server's server advertisement section.</p>
+</header>
+<main>
+  <div class="thread">
+    <div class="ttl">[OSRS] Muse | Beta now open: come play early and earn rewards! | An Old School Leagues server | 1,477 tasks | 791-node perk tree | Dominion Tower | Season 1: Dominion Rifts</div>
+    <div class="row">
+      <div class="who"><div class="av"><img src="brand/muse_logo.png" alt=""></div><div><b>Muse</b>Server owner</div></div>
+      <div class="body" id="out"></div>
+    </div>
+  </div>
+  <details><summary>The BBCode</summary><pre id="raw"></pre></details>
+</main>
+<textarea id="src" hidden>[CENTER][IMG]{IMG}/header.gif[/IMG]
+
+[SIZE=5][B]Welcome to Muse, an Old School server where every account plays Leagues![/B][/SIZE]
+
+[SIZE=4]Our beta is open, and we'd love for you to come play with us. Complete tasks, earn points, and spend them on a huge perk tree to build your character exactly the way you want. Jump in early, tell us what you think, and earn real rewards for helping us make Muse great.[/SIZE]
+
+[IMG]{IMG}/stats.gif[/IMG]
+
+[URL=https://discord.gg/gXqsfJxJ][SIZE=5][B][COLOR=#A970FF]Join our Discord to get your beta code[/COLOR][/B][/SIZE][/URL]
+[/CENTER]
+
+
+[CENTER][IMG]{IMG}/divider_beta.gif[/IMG][/CENTER]
+
+[SIZE=4]We're opening the doors early, and we'd love your help! Play Muse during the beta, let us know what you think, and earn rewards along the way. Just complete league tasks to unlock:[/SIZE]
+
+[LIST]
+[*][SIZE=4][B]100 tasks:[/B] a [COLOR=#EEC26A][B]$25 bond[/B][/COLOR][/SIZE]
+[*][SIZE=4][B]200 tasks:[/B] a [COLOR=#EEC26A][B]$50 bond[/B][/COLOR][/SIZE]
+[*][SIZE=4][B]250 tasks:[/B] the [COLOR=#EEC26A][B]Battle Pass[/B][/COLOR][/SIZE]
+[*][SIZE=4][B]300 tasks:[/B] a [COLOR=#EEC26A][B]$100 bond[/B][/COLOR] plus an [COLOR=#EEC26A][B]exclusive cosmetic[/B][/COLOR][/SIZE]
+[*][SIZE=4][B]500 tasks:[/B] a [COLOR=#EEC26A][B]$100 bond[/B][/COLOR][/SIZE]
+[/LIST]
+
+[CENTER][IMG]{IMG}/beta_rewards.gif[/IMG][/CENTER]
+
+[SIZE=4]Getting started only takes a minute:
+
+[B]1.[/B] Join our Discord.
+[B]2.[/B] Open a ticket and ask for a beta code.
+[B]3.[/B] Enter your code the first time you log in, and you're in![/SIZE]
+
+[CENTER][IMG]{IMG}/beta_steps.gif[/IMG][/CENTER]
+
+
+[CENTER][IMG]{IMG}/divider_world.gif[/IMG][/CENTER]
+
+[SIZE=4]Every adventure on Muse starts on our very own [B]home island[/B], a brand-new city built just for Leagues. Your bank, shops, gardens and market stalls are all a short walk apart, so you can get straight into the fun.[/SIZE]
+
+[CENTER][IMG]{IMG}/home_island.gif[/IMG][/CENTER]
+
+
+[CENTER][IMG]{IMG}/divider_tasks.gif[/IMG][/CENTER]
+
+[SIZE=4]There are [B]1,477 league tasks[/B] to complete, covering just about everything you can do in Old School: skilling, combat, bosses, raids, minigames, diaries and exploring. Every task you finish earns you points.[/SIZE]
+
+[LIST]
+[*][SIZE=4]Tasks come in five difficulties, and harder tasks give more points: [B]Easy[/B] 10, [B]Medium[/B] 30, [B]Hard[/B] 80, [B]Elite[/B] 200 and [B]Master[/B] 400.[/SIZE]
+[*][SIZE=4]Reach task milestones (25, 50 and 100 tasks, then every 100 after that) for bonus rewards like perk jewels.[/SIZE]
+[*][SIZE=4]Not sure what to do next? The [B]task tracker[/B] highlights the exact NPCs, objects and items you need.[/SIZE]
+[*][SIZE=4]New to Leagues? The [B]guide book[/B] walks you through your first few hours, with a reward at every step.[/SIZE]
+[/LIST]
+
+[CENTER][IMG]{IMG}/task_complete.gif[/IMG][/CENTER]
+
+
+[CENTER][IMG]{IMG}/divider_perks.gif[/IMG][/CENTER]
+
+[SIZE=4]Here's where your points go! Muse has a giant [B]perk tree[/B] with [B]791 perks[/B] to unlock, inspired by Path of Exile. You start in the middle and grow outward along five paths: [COLOR=#E0463C][B]Melee[/B][/COLOR], [COLOR=#5FD068][B]Ranged[/B][/COLOR], [COLOR=#4F8FFF][B]Magic[/B][/COLOR], [COLOR=#E0B43C][B]Gathering[/B][/COLOR] and [COLOR=#C070FF][B]Crafting[/B][/COLOR]. Mix and match them to build a character that's all yours.[/SIZE]
+
+[LIST]
+[*][SIZE=4][B]Big, game-changing perks[/B] like Unbreakable, Deadeye, Archmage, Crimson Sovereign, Evergreen and Philosopher's Stone really change the way you play.[/SIZE]
+[*][SIZE=4]Each path opens with an [B]Oath[/B], a signature playstyle. Warrior's Oath, for example, builds up Fury as you fight, gives you a free double hit every 7th hit, and powers up your next attack when your Fury is full.[/SIZE]
+[*][SIZE=4]Slot [B]jewels[/B] into the tree for extra bonuses. The rare Metamorphosis diamond even lets you grab a perk from anywhere on the tree.[/SIZE]
+[*][SIZE=4]Found a build you love? Share it with a short [B]build code[/B] so your friends can follow along.[/SIZE]
+[/LIST]
+
+[CENTER][IMG]{IMG}/perk_tree.gif[/IMG][/CENTER]
+
+
+[CENTER][IMG]{IMG}/divider_tower.gif[/IMG][/CENTER]
+
+[SIZE=4]Feeling brave? The [B]Dominion Tower[/B] is a boss rush you can take on alone or with a friend. Climb a map of boss fights, rest stops and surprise events, and after every kill you pick a [B]card[/B] that gives you a new power for the rest of your run. No two climbs play out the same![/SIZE]
+
+[LIST]
+[*][SIZE=4][B]59 bosses[/B] to face, all the way up to the Summit, where the Tombs of Amascut and Theatre of Blood bosses are waiting.[/SIZE]
+[*][SIZE=4][B]62 cards[/B] to discover, from simple power-ups to weapons that fire on their own and cards that combo together.[/SIZE]
+[*][SIZE=4]Mystery rooms and special events keep every climb fresh, and the bosses get tougher the higher you go.[/SIZE]
+[*][SIZE=4]Want more of a challenge? Turn up the [B]Pressure[/B] for more risk and more points.[/SIZE]
+[*][SIZE=4]If you fall, you lose that run's loot but keep your points. Cash out at any rest stop to keep everything.[/SIZE]
+[/LIST]
+
+
+[CENTER][IMG]{IMG}/divider_rifts.gif[/IMG][/CENTER]
+
+[SIZE=4]In Season 1, the tower's magic spills out into the world as [B]Dominion Rifts[/B], open to every Seasonal character.[/SIZE]
+
+[LIST]
+[*][SIZE=4]Just play the game! Bossing, Slayer, skilling and even voting all fill up your [B]Echo meter[/B].[/SIZE]
+[*][SIZE=4]When it's full, open your very own [B]rift[/B]: a surprise room, then a boss. If you're lucky, it'll be one of the toughest Summit bosses.[/SIZE]
+[*][SIZE=4]Rift bosses drop [B]Echo cards[/B], powers you can use anywhere in the world. Summon spirit hounds, throw a returning blade, drop a storm totem, or pick a skilling card that helps you gather.[/SIZE]
+[*][SIZE=4]You can use one card at a time. Common cards are all upside, while rarer ones hit harder but come with a small catch.[/SIZE]
+[/LIST]
+
+[CENTER][IMG]{IMG}/rift.gif[/IMG][/CENTER]
+
+
+[CENTER][IMG]{IMG}/divider_bosses.gif[/IMG][/CENTER]
+
+[SIZE=4]Muse has its own [B]world bosses[/B] that bring everyone together:[/SIZE]
+
+[LIST]
+[*][SIZE=4][B]The Blightheart[/B] is a world boss you fight with skills. Chop at its roots to break its shield, then fire the ballistae while its heart is exposed. Every few hours an [B]energized[/B] Blightheart rises with bonus rewards for everyone who helps.[/SIZE]
+[*][SIZE=4][B]The Verdant Fragment[/B] is our community vote boss. Once enough players vote, she appears, and beating her turns on boosts for the whole server.[/SIZE]
+[/LIST]
+
+[CENTER][IMG]{IMG}/blightheart_arena.gif[/IMG]
+
+[IMG]{IMG}/boss_blightheart.gif[/IMG] [IMG]{IMG}/boss_verdant.gif[/IMG][/CENTER]
+
+[SIZE=4]You'll also find the newest Old School bosses, most with league tasks of their own, including all four Desert Treasure II bosses and the Fractured Archive raid:[/SIZE]
+
+[CENTER][IMG]{IMG}/boss_dt2.gif[/IMG]
+
+[IMG]{IMG}/boss_tfa.gif[/IMG]
+
+[IMG]{IMG}/boss_yama.gif[/IMG] [IMG]{IMG}/boss_doom.gif[/IMG]
+[IMG]{IMG}/boss_sol.gif[/IMG] [IMG]{IMG}/boss_mad_angel.gif[/IMG]
+[IMG]{IMG}/boss_araxxor.gif[/IMG] [IMG]{IMG}/boss_royal_titans.gif[/IMG]
+[IMG]{IMG}/boss_amoxliatl.gif[/IMG] [IMG]{IMG}/boss_shellbane.gif[/IMG][/CENTER]
+
+
+[CENTER][IMG]{IMG}/divider_invocations.gif[/IMG][/CENTER]
+
+[SIZE=4]Looking for a tougher fight? Before a boss fight you can turn on [B]invocations[/B], optional challenges that make the boss harder. There are [B]122 of them across 19 bosses[/B], from Obor and the King Black Dragon all the way up to Yama, Araxxor and the Blightheart. The more you turn on, the better the rewards:[/SIZE]
+
+[LIST]
+[*][SIZE=4]The boss hits harder, learns new attacks, or loses its weak spots.[/SIZE]
+[*][SIZE=4]Its rare drops show up more often, up to 30% more.[/SIZE]
+[*][SIZE=4]Some special rewards only drop with every invocation turned on, like the Noxious pickaxe recipe from Araxxor, the Ring of the moon from Amoxliatl and the Blightbound axe recipe from the Blightheart.[/SIZE]
+[/LIST]
+
+[CENTER][IMG]{IMG}/inv_araxxor.gif[/IMG]
+
+[IMG]{IMG}/inv_amoxliatl.gif[/IMG]
+
+[IMG]{IMG}/inv_blightheart.gif[/IMG][/CENTER]
+
+
+[CENTER][IMG]{IMG}/divider_seasonal.gif[/IMG][/CENTER]
+
+[SIZE=4][B]Seasonal[/B] characters start fresh every season, and you can play one on any game mode, including Ironman and Group Ironman.[/SIZE]
+
+[LIST]
+[*][SIZE=4]Your XP rate starts at [B]4x[/B] and grows all the way to [B]25x[/B] as you complete tasks.[/SIZE]
+[*][SIZE=4]You get a [B]+5% drop rate[/B], and perks cost [B]20% fewer[/B] points.[/SIZE]
+[*][SIZE=4]Seasonal players have their own economy: you trade with each other and share your own Grand Exchange.[/SIZE]
+[*][SIZE=4]A [B]50-level battle pass[/B] with a free track and a premium track.[/SIZE]
+[/LIST]
+
+[SIZE=4]Every Seasonal character also gets a [B]Seasonal cape[/B] that grows with you. It upgrades itself through [B]seven tiers[/B] as you complete tasks, even while it's sitting in your bank. It gets stronger at every tier and picks up handy perks along the way:[/SIZE]
+
+[LIST]
+[*][SIZE=4][B]Tier 2[/B] (50 tasks): picks up your arrows and bolts for you, like Ava's assembler.[/SIZE]
+[*][SIZE=4][B]Tier 3[/B] (100 tasks): teleports you to your house.[/SIZE]
+[*][SIZE=4][B]Tier 4[/B] (200 tasks): teleports you straight to your Slayer task.[/SIZE]
+[*][SIZE=4][B]Tier 5[/B] (300 tasks): gives you the skillcape perk of every skill you've reached 99 in.[/SIZE]
+[*][SIZE=4][B]Tier 7[/B] (500 tasks): your spells use half the charges and give runes back, and the cape gets a gold-trimmed look with a glowing leaf.[/SIZE]
+[/LIST]
+
+[SIZE=4]Best of all, your cape keeps its tier when the season ends.[/SIZE]
+
+[CENTER][IMG]{IMG}/cape_tiers.gif[/IMG]
+
+[IMG]{IMG}/cape_tier1.gif[/IMG] [IMG]{IMG}/cape_tier7.gif[/IMG][/CENTER]
+
+[SIZE=4]Prefer a classic account? Pick [B]Regular[/B] (100x XP), [B]Veteran[/B] (20x XP and +5% drop rate) or [B]Extreme[/B] (5x XP and +10% drop rate).[/SIZE]
+
+
+[CENTER][IMG]{IMG}/divider_more.gif[/IMG][/CENTER]
+
+[LIST]
+[*][SIZE=4][B]Titles[/B] for your profile, each with a permanent bonus.[/SIZE]
+[*][SIZE=4][B]Weekly boss competitions[/B], combat achievements, the collection log and a recipe book for the home cauldron.[/SIZE]
+[*][SIZE=4]Sapling weapons that grow alongside you, a Wheel of Fortune, prestige and world boosts.[/SIZE]
+[*][SIZE=4]Even more modern content, like the Hueycoatl, the Maggot King, Scurrius and the Perilous Moons.[/SIZE]
+[/LIST]
+
+
+[CENTER][IMG]{IMG}/divider_join.gif[/IMG]
+
+[SIZE=5][B][URL=https://discord.gg/gXqsfJxJ][COLOR=#A970FF]discord.gg/gXqsfJxJ[/COLOR][/URL][/B][/SIZE]
+
+[SIZE=4]Hop into our Discord, open a ticket, and we'll get you a beta code. It only takes a minute!
+
+We can't wait to see you in game.[/SIZE][/CENTER]
+</textarea>
+<script>
+{
+  const $ = i => document.getElementById(i);
+  const src = $('src').value;
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const safeUrl = u => /^https?:\/\//i.test(u) || /^images\//.test(u) ? u : '#';
+  const fill = (s, img) => s.split('{IMG}').join(img);
+
+  function render(bb) {
+    let h = esc(bb);
+    h = h.replace(/\[IMG\](.*?)\[\/IMG\]/gi, (m, u) => '<img src="' + safeUrl(u) + '" alt="">');
+    h = h.replace(/\[URL=(.*?)\]([\s\S]*?)\[\/URL\]/gi, (m, u, t) => '<a href="' + safeUrl(u) + '">' + t + '</a>');
+    h = h.replace(/\[(\/?)(B|I|U)\]/gi, (m, c, t) => '<' + c + t.toLowerCase() + '>');
+    h = h.replace(/\[SIZE=(\d)\]/gi, (m, n) => '<span class="s' + n + '">').replace(/\[\/SIZE\]/gi, '</span>');
+    h = h.replace(/\[COLOR=(#[0-9a-f]{3,6})\]/gi, (m, c) => '<span style="color:' + c + '">').replace(/\[\/COLOR\]/gi, '</span>');
+    h = h.replace(/\[CENTER\]\n?/gi, '<div class="c">').replace(/\[\/CENTER\]\n?/gi, '</div>');
+    h = h.replace(/\[LIST\]\s*/gi, '<ul>').replace(/\s*\[\/LIST\]\n?/gi, '</ul>');
+    h = h.replace(/\[\*\]([\s\S]*?)(?=\[\*\]|<\/ul>)/g, (m, t) => '<li>' + t.trim() + '</li>');
+    return h.replace(/\n/g, '<br>');
+  }
+
+  const out = $('out'), raw = $('raw'), img = $('imgbase'), status = $('status');
+  const finished = () => fill(src, img.value.trim().replace(/\/+$/, ''));
+  function update() {
+    out.innerHTML = render(fill(src, 'images'));
+    raw.textContent = finished();
+  }
+  img.addEventListener('input', update);
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(finished()); status.textContent = 'Copied. Paste it into a new thread.'; }
+    catch (e) { status.textContent = 'Copy was blocked here: open "The BBCode" below and copy it by hand.'; }
+  });
+  update();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
