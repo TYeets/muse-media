@@ -37,6 +37,7 @@ button[aria-pressed=true]{background:var(--c);color:#140a22;font-weight:700}
 [hidden]{display:none!important}
 .three{display:grid;gap:28px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 .three p{margin-top:8px}
+.nh{display:flex;align-items:center;gap:14px;height:72px}.nh span{flex:none;width:70px;display:grid;place-items:center}.nh img{image-rendering:pixelated}
 .pts{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:30px}
 .pts div{font-size:16px;color:var(--soft)}.pts b{display:block;font:700 38px/1 Cinzel,serif;color:var(--lily)}
 h1,h2{color:var(--lily)}.pale h2,.end h2{color:inherit}.logo{display:block;width:210px;height:auto;margin:-8px 0 10px -8px}.hero{border-bottom:2px solid #c9a24a}
@@ -83,6 +84,21 @@ code{font:700 1em Consolas,monospace;background:var(--lift);padding:2px 7px;bord
 <div><h3>Buy perks</h3><p>Spend points on the tree. You can buy a perk if it's joined by a line to one you own.</p></div>
 </div>
 <div class="pts"><div><b>10</b>Easy task</div><div><b>30</b>Medium task</div><div><b>80</b>Hard task</div><div><b>200</b>Elite task</div><div><b>400</b>Master task</div></div>
+</div></section>
+
+<section class="band" style="background:var(--deep)"><div class="in">
+<h2>What's on the tree</h2>
+<p>Bigger circles are stronger perks.</p>
+<div class="three four nodes" style="margin-top:24px">
+<div><div class="nh"><span><img src="brand/nodes/minor.png" width="27" alt=""></span><h3>Minor perk</h3></div><p>One small bonus. Buy these to reach the better perks.</p></div>
+<div><div class="nh"><span><img src="brand/nodes/minor.png" width="27" alt=""></span><h3>Training perk</h3></div><p>A Minor perk where you choose the bonus, like Accuracy or Strength.</p></div>
+<div><div class="nh"><span><img src="brand/nodes/notable.png" width="50" alt=""></span><h3>Notable</h3></div><p>A stronger bonus. Most can be upgraded to level 3.</p></div>
+<div><div class="nh"><span><img src="brand/nodes/socket.png" width="50" alt=""></span><h3>Jewel socket</h3></div><p>Holds a jewel for extra bonuses. Any level 30+ monster can drop one.</p></div>
+<div><div class="nh"><span><img src="brand/nodes/notable.png" width="50" alt=""></span><h3>Oath</h3></div><p>Your starting perk. It sets your style.</p></div>
+<div><div class="nh"><span><img src="brand/nodes/notable.png" width="50" alt=""></span><h3>Vow</h3></div><p>A smaller version of your Keystone. You need it first.</p></div>
+<div><div class="nh"><span><img src="brand/nodes/keystone.png" width="68" alt=""></span><h3>Keystone</h3></div><p>The strongest perk in your build. Most have a catch.</p></div>
+<div><div class="nh"><span><img src="brand/nodes/notable.png" width="50" alt=""></span><h3>Scroll perk</h3></div><p>Find its scroll and read it. Then you can buy it, no path needed.</p></div>
+</div>
 </div></section>
 
 <section class="band pale"><div class="in">
