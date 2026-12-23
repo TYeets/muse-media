@@ -17,6 +17,7 @@ button[aria-pressed=true]{background:#eec26a;border-color:#eec26a;color:#140a22;
 a{color:#eec26a}.ask{font-weight:700;margin-bottom:10px}
 #pick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}#pick h3{color:var(--c);margin-bottom:8px}#pick button{display:block;width:100%;text-align:left;margin-top:8px}
 #pick b{display:block;color:var(--c)}#pick button[aria-pressed=true] b{color:inherit}#pick small{font-size:15px}
+#q{margin-top:26px}
 @media(max-width:620px){#pick{grid-template-columns:1fr}#pick div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pick h3{grid-column:1/-1;margin:0}#pick button{margin:0}}
 .box{background:#1d1430;border:2px solid #4a3578;border-radius:12px;padding:18px 16px;margin-top:18px}.box h2{margin-bottom:8px}.box p+p{margin-top:8px}
 #top{margin-top:34px;text-align:center}#top h2{font-size:clamp(27px,5vw,40px);color:var(--c)}#top p{margin-top:8px}.soft{color:#bdb0d8}
@@ -41,9 +42,9 @@ input:checked~.t b,input:checked~.t em{color:#8f82ab;text-decoration:line-throug
 .end{text-align:center;margin-top:28px}
 </style><script src="builds.js"></script></head><body><div class="w">
 <header><img src="brand/wordmark.png" alt="Muse"><h1>Beginner builds</h1><p>Pick a build, then buy its perks in order. Tick them off as you go. Your ticks are saved on this device.</p></header>
+<div class="box"><h2>New to all this?</h2><p>Read <a href="../perks/">Your first Muse perks</a> to learn how the tree works.</p><p>Need League points? Follow the <a href="../route/">Road to 5,000 points</a>.</p></div>
 <p class="ask" id="q">How do you want to fight?</p><div id="pick" role="group" aria-labelledby="q"></div>
 <main id="out"></main>
-<div class="box"><h2>New to all this?</h2><p>Read <a href="../perks/">Your first Muse perks</a> to learn how the tree works.</p><p>Need League points? Follow the <a href="../route/">Road to 5,000 points</a>.</p></div>
 <div class="end"><button id="reset">Clear my ticks for this build</button></div></div>
 <script>
 const $=i=>document.getElementById(i),f=n=>n.toLocaleString("en");

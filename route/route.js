@@ -139,7 +139,7 @@ const EASYSTEALS=["Easy steals",[
  ...STEALS7],"",[300,0]];
 const GOAT=[[247],"Kill a billy goat, to the south-west"];
 const NARDAH=["Cities: Nardah",
- [[1022],"Turn a prayer on for a few seconds, then pray at the statuette in town. It fills your run energy too"]];
+ [[1022],"Turn a prayer on for a few seconds, then pray at the statuette in town"]];
 const DRAGONS=["Here be dragons",[
  "Buy an anti-dragon shield at the Melee Store (2,588) and wear it. Then Dungeons: Corsair Cove Dungeon",
  [[1172],"Climb the ladder next to you. That's the Myths' Guild. Then climb back down"],
@@ -151,8 +151,8 @@ const wild=(way,time)=>["Dragons and the Wilderness",[
  [[1172],"Climb the ladder next to you. That's the Myths' Guild. Then climb back down"],
  [[265],"Kill a blue dragon, to the south"],
  [[19],"Bury its bones"],
- "Kill another blue dragon and keep its bones. Go home, fill your run energy and bank your coins",
- "!Warning: the Wilderness is risky! Other players can attack you, and you can lose your gear if you die. Only bring your bow, sharks, the dragon bones and things you can afford to lose. You can't teleport out until you're far enough south",
+ "Kill another blue dragon and keep its bones. Go home and bank your coins",
+ "!Warning: the Wilderness is risky! Other players can attack you, and you can lose your gear if you die. Only bring your bow, sharks, the dragon bones and things you can afford to lose. You can't teleport out until you're far enough south. Your run energy drains in there too",
  ...way,
  [[832,833],"Run west through the gate, then south to the Chaos Temple. Use the dragon bones on its altar. Two tasks!"],
  [[279],"Keep running south to the green dragons. Kill one, then teleport home"]],
@@ -289,7 +289,7 @@ const kourend=steel=>["A day in Kourend",[
  [[1240],"Ride on to Hosidius West. Dig up 25 saltpetre, to the south-east"],
  "Skilling: Farming: Guild",
  [[854],"Run south-west to Ket'sal K'uk. Do the Headbang emote there"]],
- "Two long runs here. Drink from the pool at home first.",[steel?595:560,0]];
+ "",[steel?595:560,0]];
 const FLAX=["Cities: Camelot",
  [[842],"Pick 6 flax in the field to the south"],
  [[850],"Click a beehive, just east of the flax. The bees sting you"],
@@ -341,7 +341,7 @@ const TRAPS=["Set some traps",[
  [[741,740],"Catch a snowy knight, the white butterfly. Two tasks!"],
  "Bring a rope and a small fishing net. Cities: Canifis",
  [[742,1046],"Walk south-east. Catch a swamp lizard with a net trap on a young tree. Two tasks!"],
- [[257],"Kill the werewolf near there"]],"Read a tome for this one. Drink from the pool at home first.",[1100,0,3855]];
+ [[257],"Kill the werewolf near there"]],"Read a tome for this one.",[1100,0,3855]];
 const CHOP=["Chop and fletch",[
  "Buy a steel axe at the Tools Store (112). Bring a knife, and parts for more iron arrows (Dargaud at the Ranging Guild sells them). Skilling: Woodcutting: Seers Village",
  [[4],"Chop oaks with your steel axe until level 30{13363/37.5 logs}. Keep 30 oak logs"],
