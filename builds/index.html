@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muse beginner builds</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(900px 600px at 100% 0,#3b1880 0,transparent 70%) no-repeat,#0e0818;color:#f3ecff;font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif;font-variant-numeric:lining-nums}
+h1,h2,h3{text-transform:uppercase}h1,h2,h3,.n{font-family:Cinzel,Georgia,serif;font-weight:800;line-height:1.1;margin:0;color:#eec26a}
+h1{font-size:clamp(27px,5.2vw,46px)}h2{font-size:clamp(19px,3vw,25px)}h3{font-size:18px}p{margin:0}
+.w{max-width:820px;margin:auto;padding:24px 16px 60px}
+header{text-align:center}header img{width:min(300px,64vw)}header p{color:#bdb0d8;margin:10px 0 24px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border:2px solid #4a3578;border-radius:8px;background:#2a1d45;padding:8px 14px}
+button:hover{border-color:#eec26a}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button[aria-pressed=true]{background:#eec26a;border-color:#eec26a;color:#140a22;font-weight:700}
+a{color:#eec26a}.ask{font-weight:700;margin-bottom:10px}
+#pick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}#pick h3{color:var(--c);margin-bottom:8px}#pick button{display:block;width:100%;text-align:left;margin-top:8px}
+#pick b{display:block;color:var(--c)}#pick button[aria-pressed=true] b{color:inherit}#pick small{font-size:15px}
+@media(max-width:620px){#pick{grid-template-columns:1fr}#pick div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pick h3{grid-column:1/-1;margin:0}#pick button{margin:0}}
+.box{background:#1d1430;border:2px solid #4a3578;border-radius:12px;padding:18px 16px;margin-top:18px}.box h2{margin-bottom:8px}.box p+p{margin-top:8px}
+#top{margin-top:34px;text-align:center}#top h2{font-size:clamp(27px,5vw,40px);color:var(--c)}#top p{margin-top:8px}.soft{color:#bdb0d8}
+.lane{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;margin-top:18px;text-align:center}.lane div{background:#2a1d45;border:2px solid #4a3578;border-radius:10px;padding:12px 10px}.lane b{display:block;color:#eec26a}.lane span{color:#bdb0d8;font-size:16px}.lane i{align-self:center;color:#c9a24a;font-style:normal;font-size:26px}
+@media(max-width:620px){.lane{grid-template-columns:1fr;gap:4px}.lane i{transform:rotate(90deg);justify-self:center;line-height:1}}
+.catch{color:#c9a6ff}
+#price{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#bar{position:sticky;top:0;z-index:2;background:#0e0818f5;margin:18px -16px 0;padding:12px 16px;border-bottom:2px solid #c9a24a}
+#bar div{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-weight:700}
+progress{display:block;width:100%;height:14px;margin-top:8px;appearance:none;border:0;border-radius:7px;overflow:hidden;background:#2a1d45}
+progress::-webkit-progress-bar{background:#2a1d45}progress::-webkit-progress-value{background:#a970ff}progress::-moz-progress-bar{background:#a970ff}
+#jump{width:100%;margin-top:10px;min-height:44px;padding:6px}
+.tree{overflow:auto;margin-top:12px;background:#140d22;border:2px solid #4a3578;border-radius:10px;max-height:80vh}.tree img{display:block;width:100%;height:auto}.tree.big img{width:1500px;max-width:none}
+#zoom{margin-top:10px;width:100%}.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;color:#bdb0d8;font-size:16px}
+.dot{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;margin-right:7px;font-weight:700;font-size:14px;background:#a970ff;color:#fff}.dot.g{background:#eec26a;color:#1e1032}
+label{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid #35264f;cursor:pointer}label:hover{background:#251a3d}
+input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:#a970ff}
+.no{flex:none;width:28px;height:28px;border-radius:50%;background:#a970ff;color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+label span.t{flex:1}.t b{font-weight:700}.t em{font-style:normal;color:#c9a6ff;font-weight:700}.t small{display:block;font-size:16px;color:#bdb0d8}label>strong{color:#eec26a;white-space:nowrap}
+label.gold{background:#33220f;border:2px solid #c9a24a;border-radius:10px;padding:12px 10px;margin:8px 0}label.gold:hover{background:#402b13}.gold .no{background:#eec26a;color:#1e1032}.gold .t b{color:#eec26a}.gold .t small{color:#e4d3b4}
+input:checked~.t b,input:checked~.t em{color:#8f82ab;text-decoration:line-through}
+.end{text-align:center;margin-top:28px}
+</style><script src="builds.js"></script></head><body><div class="w">
+<header><img src="brand/wordmark.png" alt="Muse"><h1>Beginner builds</h1><p>Pick a build, then buy its perks in order. Tick them off as you go. Your ticks are saved on this device.</p></header>
+<p class="ask" id="q">How do you want to fight?</p><div id="pick" role="group" aria-labelledby="q"></div>
+<main id="out"></main>
+<div class="box"><h2>New to all this?</h2><p>Read <a href="../perks/">Your first Muse perks</a> to learn how the tree works.</p><p>Need League points? Follow the <a href="../route/">Road to 5,000 points</a>.</p></div>
+<div class="end"><button id="reset">Clear my ticks for this build</button></div></div>
+<script>
+const $=i=>document.getElementById(i),f=n=>n.toLocaleString("en");
+// What each perk does, in plain words. Checked against perk_tree.json (rank 1 unless it says so).
+const small="A small boost to the stat you pick.",WHAT={
+"Warrior's Oath":"Every 7th hit is a free double hit. Your hits also fill up Fury. When it's full, your next hit does 25% more damage.","Warrior's Training":small,"Rising Fury":"Fury fills up faster.","Keen Edge":"Full Fury hits with a slash can't miss, and they heal you.","Melee Accuracy":"5% more accuracy.","Measured":"No more tiny hits. You always do at least 15% of your max hit.","Clean Hits":"You always do at least 25% of your max hit.","Melee Damage":"3% more damage.","Heavy Blows":"A slightly better chance to hit your max.","Shield Wall":"Better defence with a shield or defender.","Shield Rim":"3% more damage with a shield or defender.","Shield Bash":"With a shield or defender, every 5th hit bashes the monster too. Its next hit on you does half damage.","Brutality":"Your max hit goes up by 2.","Sunder":"Your hits ignore 3% of the monster's defence.","Rend":"Each hit lowers the monster's Defence.","Slayer Focus":"4% more damage on your Slayer task.","Crossroads":small,"Crumbling Armour":"You can lower the monster's Defence twice as far. Once you have, your hits do 6% more damage.","Tempered Steel":"Your hits ignore 7% of the monster's defence.","Simmering":"Fury lasts 15 seconds instead of 10.","Seething":"4% more accuracy while Fury is at least half full.","Building Rage":"Full Fury hits do 35% more damage instead of 25%.",
+"Vow of the Ravager":"Your free double hit now comes every 6th hit.","Mighty Ravager":"Your free double hit now comes every 4th hit, and it does 10% more damage.","Vow of Arms":"Special attacks do 20% more damage and cost a bit less energy.","Master of Arms":"Special attacks do 40% more damage. Hits and kills give you special energy back.",
+"Hunter's Oath":"Every 7th hit is a free double hit.","Hunter's Training":small,"Ranged Damage":"3% more damage.","Steady Draw":"5% more damage with slower weapons. Your Lily shortbow counts.","Tension":"The longer you wait between shots, the harder the next one hits. Up to 15% more.","Spread Fire":"4% more damage against groups.","Volley":"Your double hits do 10% more damage.","Ricochet":"Against groups, some shots bounce to a second monster.","Hail of Arrows":"4% more damage against groups.","Rebound":"Bounced shots hit harder.","Chain Shot":"Shots bounce more often, to up to 3 monsters. On a big boss, they hit it again.","Sharpened Tips":"Your shots ignore 4% of the monster's ranged defence.","Keen Sight":"Your shots ignore 4% of ranged defence, or 8% on your marked target.","Tracking Mark":"Your shots mark one target. You do 3% more damage to it.","Weak Spot":"Keep shooting the same monster to get more accurate, up to 5%.","Exposed Quarry":"Each hit lowers your marked target's ranged defence, up to 10%.",
+"Vow of the Eye":"Your first shot on each monster can't miss, and does 50% more damage.","Deadeye":"Your first shot on each monster can't miss, and does double damage. So does every 6th shot after it.","Vow of the Hunt":"Your shots mark one target. You do 5% more damage to it.","Hunter's Mark":"You do 8% more damage to your marked target, and your free double hit on it comes every 5th hit.",
+"Scholar's Oath":"Every 7th spell that hits is a free double hit. Your spells also build Arcane Charges, up to 10.","Scholar's Training":small,"Spell Penetration":"Your spells ignore 4% of the monster's magic defence.","Penetrating Magic":"Your spells ignore 6% of the monster's magic defence.","Spell Breaker":"Every 6th spell that lands ignores the monster's magic defence bonus.","Magic Damage":"3% more damage.","Jewel socket":"This one is just a path to the next perk. Leave it empty.","Arcane Spark":"A 15% chance to build an extra Arcane Charge.","Deep Reserves":"Arcane Charges last 10 seconds longer.","Capacitor":"Each Arcane Charge gives you 0.5% more accuracy and damage.","Capacitor rank 2":"Upgrade Capacitor once. Now 0.7% for each charge.","Capacitor rank 3":"Upgrade it once more. Now 1% for each charge.","Quick Focus":"3% more damage at 10 Arcane Charges.","Wellspring":"At 10 Arcane Charges, some hits fire a small bonus hit.","Unravel":"Each spell lowers the monster's magic defence by 1%, up to 5%.","Arcane Insight":"Each spell lowers the monster's magic defence by 2%, up to 10%.",
+"Vow of Power":"Your spells do 8% more damage.","Overcharge":"Your spells do 18% more damage, but each cast uses 1 Prayer point. Kills give 2 back.","Vow of the Archmage":"Your spells work as if your Magic level was 5 higher.","Archmage":"Your spells work as if your Magic level was 8 higher, and they ignore 5% of magic defence."};
+const slug=k=>M[k].n.toLowerCase().replace(/ /g,"-"),bySlug=s=>Object.keys(M).find(k=>slug(k)==s);
+// Turns a card row into what the page shows: name, how many, what to pick, what it does.
+const row=r=>{const m=r[0].replace("Jewel Socket (empty, just a path)","Jewel socket").match(/^(.*?)(?: x(\d))?$/);return{name:m[1],x:+(m[2]||1),pick:r[1],cost:r[S.sea?3:2],kind:r[4],what:WHAT[m[1]]||""}};
+let S={b:"mel_all",sea:false,done:{}};try{const o=JSON.parse(localStorage.museBuilds);if(M[o.b]&&o.done)S=o}catch(e){}
+const save=()=>{try{localStorage.museBuilds=JSON.stringify(S)}catch(e){}},done=()=>S.done[S.b]=S.done[S.b]||[];
+const cost=c=>c?f(c):"Free",tidy=s=>s.replace(/Jewel Socket/g,"jewel socket");
+function stats(){const R=D[S.b].rows.map(row),a=done(),sum=l=>l.reduce((t,r)=>t+r.cost,0),got=R.filter((r,i)=>a.includes(i)),nx=R.findIndex((r,i)=>!a.includes(i));
+$("count").textContent=`${f(sum(got))} of ${f(sum(R))} points spent`;$("next").textContent=nx<0?"Build finished!":`Next: ${R[nx].name}${R[nx].x>1?" x"+R[nx].x:""}, ${R[nx].cost?f(R[nx].cost)+" points":"free"}`;$("pr").max=sum(R);$("pr").value=sum(got);$("jump").hidden=nx<0}
+function draw(){const m=M[S.b],d=D[S.b],st=[...new Set(Object.values(M).map(x=>x.st))],v=d.vow.split("|"),k=d.key.split("|"),s=S.sea?2:1;
+$("pick").innerHTML=st.map(t=>{const K=Object.keys(M).filter(x=>M[x].st==t);return`<div style="--c:${M[K[0]].c}"><h3>${t}</h3>${K.map(x=>`<button data-b="${x}" aria-pressed="${x==S.b}"><b>${M[x].n}</b><small>${M[x].kind}</small></button>`).join("")}</div>`}).join("");
+$("out").innerHTML=`<div id="top" style="--c:${m.c}"><h2>${m.n}</h2><p class="soft">${m.st}. ${m.kind}</p><p>${m.s}</p></div>
+<div class="lane">${m.l.map((x,i)=>`<div><b>${x}</b><span>${m.ls[i]}</span></div>`).join("<i aria-hidden='true'>›</i>")}</div>
+<div class="box"><h2>Cheap gear</h2><p>${m.g}</p><p class="soft">Your Lily weapon is the one your sapling orb turns into. Upgrade it with imbued lilies from League tasks: 10 for Verdant, 15 more for Lilybloom, then 25 more for Everbloom.</p><p class="catch"><b>Catch:</b> ${tidy(m.d)}</p></div>
+<div class="box"><h2>Your tree</h2><p>Buy the perks in number order. The numbers match the list below.</p><div class="tree" id="tree"><img src="trees/${S.b}.png" alt="Perk tree for the ${m.n} build, with each perk numbered in buying order"></div><button id="zoom" aria-pressed="false">Zoom in</button>
+<div class="key"><span><span class="dot">5</span>buy order</span><span><span class="dot g">8</span>Oath, Vow and Keystone</span><span><b style="color:#9be07f">A</b> or <b style="color:#ff8a7a">S</b>: pick Accuracy or Strength</span></div></div>
+<div class="box"><h2>Buy in this order</h2><p class="ask" id="pq" style="margin-top:4px">Which prices do you pay?</p><div id="price" role="group" aria-labelledby="pq"><button data-s="0" aria-pressed="${!S.sea}">Normal</button><button data-s="1" aria-pressed="${!!S.sea}">Seasonal (20% off)</button></div>
+<p style="margin-top:14px">You'll have your <b>Vow</b> at ${f(+v[s])} points and your <b>Keystone</b> at ${f(+k[s])} points.</p>
+<div id="bar"><div><span id="count" aria-live="polite"></span><span id="next"></span></div><progress id="pr" aria-label="Points spent"></progress><button id="jump">Go to my next perk</button></div>
+<div id="list">${d.rows.map(row).map((r,i)=>`<label class="${/vow|key|oath/.test(r.kind)?"gold":""}"><input type="checkbox" data-i="${i}" ${done().includes(i)?"checked":""}><span class="no">${i+1}</span><span class="t"><b>${r.name}${r.x>1?" x"+r.x:""}</b>${r.pick?` <em>Pick ${r.pick}</em>`:""}<small>${r.kind=="vow"?"Your Vow! ":r.kind=="key"?"Your Keystone! ":""}${r.what}${r.x>1&&r.what!=small?" Buy "+r.x+" of them.":r.x>1?" Buy "+r.x+" of them.":""}</small></span><strong>${cost(r.cost)}</strong></label>`).join("")}</div></div>`;
+document.title=`${m.n}: Muse beginner builds`;stats()}
+const go=b=>{S.b=b;save();draw()};
+$("pick").onclick=e=>{const b=e.target.closest("button");if(!b)return;history.replaceState(null,"","#"+slug(b.dataset.b));go(b.dataset.b);document.querySelector(`[data-b=${S.b}]`).focus({preventScroll:true});$("top").scrollIntoView({block:"start",behavior:calm()})};
+const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+$("out").onclick=e=>{const b=e.target.closest("button"),t=$("tree");if(b&&b.id=="zoom"||e.target.closest("#tree")){const z=t.classList.toggle("big");$("zoom").textContent=z?"Zoom out":"Zoom in";$("zoom").setAttribute("aria-pressed",z);if(z){t.scrollLeft=(t.scrollWidth-t.clientWidth)/2}}
+else if(b&&b.dataset.s){S.sea=b.dataset.s=="1";save();const y=scrollY;draw();scrollTo(0,y);document.querySelector(`[data-s="${b.dataset.s}"]`).focus({preventScroll:true})}
+else if(b&&b.id=="jump"){const i=[...document.querySelectorAll("#list input")].find(x=>!x.checked);if(i){i.closest("label").scrollIntoView({block:"center",behavior:calm()});i.focus({preventScroll:true})}}};
+$("out").onchange=e=>{const i=+e.target.dataset.i,a=done().filter(x=>x!=i);if(e.target.checked)a.push(i);S.done[S.b]=a;save();stats()};
+$("reset").onclick=()=>{if(confirm("Clear your ticks for this build?")){S.done[S.b]=[];save();draw()}};
+const fromLink=()=>{const b=bySlug(location.hash.slice(1));if(b)S.b=b};onhashchange=()=>{fromLink();save();draw()};fromLink();draw();
+</script></body></html>
