@@ -17,7 +17,7 @@ const HOME=["Free points at home",[
  [[1424],"Look up any monster in the Drop Viewer"],
  [[1444],"Open your profile and wear a title"],
  [[732],"Turn your run off, then back on"],
- [[1],"Vote with ::vote. You get coins and XP tomes for it"],
+ [[1],"Type ::vote, then claim your day 1 reward. It's a free XP tome"],
  [[692],"Swap your noted tuna at the bank and eat one"],
  [[824],"Go in the house portal. You already own a house"],
  [[825],"In your house, turn on building mode and build a Parlour (1,000 coins)"],
@@ -105,7 +105,7 @@ const meet=helm=>[
  [[243],"A thief, just west of there"],
  [[248],"Cities: Al Kharid. A warrior in the palace"],
  "Cities: Edgeville",
- [[1317],"Buy a team cape from Richard, north of the bank (50). Hop over the Wilderness ditch, put it on, hop back"],
+ [[1317],"Buy a team cape from Richard, north of the bank (50). Hop over the Wilderness ditch, put it on, then hop straight back. Players can attack you there"],
  [[256],"A barbarian, in the village to the south"],
  ...(helm?["Helmet Shop in that village, for later: bronze full helm (44) and adamant full helm (3,520)"]:[]),
  [[253],"Training: Rock Crabs. A Rock Crab"],
@@ -152,10 +152,11 @@ const wild=(way,time)=>["Dragons and the Wilderness",[
  [[265],"Kill a blue dragon, to the south"],
  [[19],"Bury its bones"],
  "Kill another blue dragon and keep its bones. Go home, fill your run energy and bank your coins",
+ "!Warning: the Wilderness is risky! Other players can attack you, and you can lose your gear if you die. Only bring your bow, sharks, the dragon bones and things you can afford to lose. You can't teleport out until you're far enough south",
  ...way,
  [[832,833],"Run west through the gate, then south to the Chaos Temple. Use the dragon bones on its altar. Two tasks!"],
  [[279],"Keep running south to the green dragons. Kill one, then teleport home"]],
- "Dragon fire kills fast without the shield. Other players can attack you in the Wilderness, so only bring what you can lose. Hardcore Ironmen: skip the Wilderness.",time];
+ "Dragon fire kills fast without the shield. Hardcore Ironmen: skip the Wilderness.",time];
 const DUNGEON=[
  "Now one loop on foot. Skilling: Agility: Wilderness Agility Course",
  [[1349],"Run east and take the stairs down to the Deep Wilderness Dungeon"],
@@ -196,10 +197,10 @@ const ELF=["Elf land",[
  [[1253],"Training: Elf Camp. Kill an elf"],
  [[258,1248],"Dungeons: Iorwerth Dungeon. Kill a moss giant, to the north-east. Two tasks!"],
  [[1286],"Cities: Prifddinas. Go upstairs in the Tower of Voices, in the middle of the city. Ring all 8 bells"]],"",[430,0]];
-const desert=bandit=>[
- "Use your clay on water to make soft clay. Buy a monk's robe at the Melee Store (18) and wear it",
- [[1023],"Training: Bandit Camp. The bandits hate your robe. Let one attack you"],
- ...bandit,
+const DESERT=[
+ "Use your clay on water to make soft clay. Buy a monk's robe at the Melee Store (18), but don't wear it yet. Training: Bandit Camp",
+ [[762],"Pickpocket a bandit (53 Thieving). Do this before you put the robe on"],
+ [[1023],"Now wear the monk's robe. The bandits hate it! Let one attack you"],
  ...NARDAH,GOAT,
  "Cities: Pollnivneach",
  [[1034],"Take the magic carpet at the south end of town to Sophanem. Bring coins"],
@@ -213,7 +214,7 @@ const PYRAMID=[
  [[775],"At 41, the golden chest in room 3"],
  [[776],"At 51, the golden chest in room 4"]];
 const PYRTIP="Loot the urns in the two highest rooms you can open. That's the fastest Thieving XP around. Out of time? Just go in again.";
-const SMITHLATER="Blacksmith, for later: adamant scimitar (2,560), mithril spear (845), bronze platebody (160) and platelegs (80)";
+const SMITHLATER="Blacksmith: sell your adamant platebody and platelegs back (13,824). For later, buy an adamant scimitar (2,560), mithril spear (845), bronze platebody (160) and platelegs (80)";
 const COBADO="Cobado, for later: raw herring, raw chicken and raw swordfish (91 in total)";
 const SLIME="Trader at the east dock, for later: bucket of slime (2), glassblowing pipe (5), and 13 each of buckets of sand and soda ash (5 each)";
 const POT=[[396],"Bake your pot in the pottery oven"];
@@ -300,7 +301,7 @@ const ALCH=["Buy 1 nature, 1 law and 4 fire runes",
  [[602,603],"Cast Low Level Alchemy on your steel platebody"],
  [[604],"Cast Varrock Teleport"]];
 const gear=red=>["The shopping trip",[
- "Buy it, put it on, get points. Shops are at home",
+ "Buy it, put it on, get points. Shops are at home. Prices are in coins",
  [[199],"Staff of air (2,560)"],
  [[207],"Mithril scimitar (1,040)"],
  [[208],"Adamant dart, just one (360)"],
@@ -356,9 +357,11 @@ const AUBURN=["Auburn Valley",[
  [[932],"Find a beautiful rock, log or stump and pick Admire"],
  [[931],"Step on the trail an ent leaves behind it"],
  [[930],"When an ent has visited your totem, claim your offerings"]],"",[510,0]];
-const CATHERBY=["Around Catherby",[...FLAX,
+const CATHERBY=["The finish line",[...FLAX,
  "Bring a big fishing net (75). Skilling: Fishing: Catherby",
- [[542,543],"At 23 Fishing, catch 20 mackerel and 10 cod. Same net, two tasks!"]],"",[280,0,2628]];
+ [[542,543],"At 23 Fishing, catch 20 mackerel and 10 cod. Same net, two tasks!"],
+ "Last one! Go home to the Ranged Store",
+ CROSSBOW],"Short on coins? Sell loot and old gear at the general store at home.",[310,0,2628]];
 const PART1=(pouch,anch,time,goals,also,ctime,red)=>[HOME,TOUR,basics(pouch,anch,time),fortis(LATER),MEET,crab(goals,also,ctime),gear(red)];
 const around=traps=>["Around the map",[...SHILO,...BRIM,...ORYX,...traps,...CHICKEN],"",[255+20*traps.length,0]];
 const ROUTES={
@@ -386,7 +389,7 @@ fast:[[HOME,TOUR,basics([],1,[530,2240]),fortis(["Buy a steel platebody there to
  [[21],"Bury big bones to 43 Prayer{50339/15 big bones}. Turn on Protect from Melee"]],
  "Before you leave the crab, get 60 Ranged, 40 Magic, 40 Defence and 20 Attack. You need them for the next stop.",[150,0,64500]],
 ["The shopping trip",[
- "Buy it, put it on, get points. Shops are at home",
+ "Buy it, put it on, get points. Shops are at home. Prices are in coins",
  [[199],"Staff of air (2,560)"],
  [[207],"Mithril scimitar (1,040)"],
  [[208],"Adamant dart, just one (360)"],
@@ -460,9 +463,9 @@ ELF,
  [[777],"At 61, the golden chest in room 5"],
  [[85],"Get level 70 Thieving"],
  [[778],"At 71, the golden chest in room 6"]],PYRTIP,[165,0,26850]],
-["Into the desert",desert([[[762],"Pickpocket a bandit while you're there"]]),"",[320,0]],
+["Into the desert",DESERT,"",[320,0]],
 EASYSTEALS],
-[["Back to Fortis",["Cities: Civitas illa Fortis",SPICE,KNIGHTS20,...FORTISSTEAL,POT,SMITHLATER,COBADO,SLIME],"",[740,0]],
+[["Back to Fortis",["Bring your pot, adamant platebody and platelegs. Cities: Civitas illa Fortis",SPICE,KNIGHTS20,...FORTISSTEAL,POT,SMITHLATER,COBADO,SLIME],"",[740,0]],
 ["Rob bigger targets",[
  "Bring sharks. Cities: Pollnivneach",
  [[769,772],"Pickpocket 50 Menaphite Thugs. Let 28 coin pouches pile up once, then open them all. Two tasks!"],
@@ -476,23 +479,21 @@ EASYSTEALS],
  [[1159],"Pickpocket the Hero"]],PYRTIP,[485,0,26900]],
 jobs("get 300"),ALDARIN,TOWN,ore(""),bits(0),kourend(0),
 ["Last bits",[...FLAX,"Bring sharks for this one",...RAT,CROSSBOW],
- "Want more? 90 Thieving is +200, and 50 elves robbed is +80. A dragon dagger (60 Attack) is +80. A full rune set (179,500) is +80.",[330,0]]]],
+ "Short on coins? Rob the Hero in Ardougne. Want more? 90 Thieving is +200, and 50 elves robbed is +80. A dragon dagger (60 Attack) is +80. A full rune set (179,500) is +80.",[530,0]]]],
 slow:[PART1([POUCHES],0,[515,793],[[[81,82,83],"Get 50 Ranged"]],"Also get 40 Defence, 25 Magic and 20 Attack",[130,518,13190],[]),
 [["Quick kills",["Bring your bow and sharks. Teleport, kill one, leave",...QUICK],QUICKTIP,[431,0]],
 around(TRAPSHOP),
 wild(DUNGEON,[655,0]),
 ELF,
-["Into the desert",desert([]),"",[290,0]],
-["Raid the pyramid",PYRAMID,PYRTIP,[105,0,6500]],
+["Raid the pyramid",[...PYRAMID,"Keep looting until level 53, for the next stop"],PYRTIP,[105,0,7357]],
+["Into the desert",DESERT,"",[320,0]],
 EASYSTEALS],
-[["Back to Fortis",["Cities: Civitas illa Fortis",...FORTISSTEAL,POT,SMITHLATER,COBADO,SLIME],"",[590,0]],
+[["Back to Fortis",["Bring your pot, adamant platebody and platelegs. Cities: Civitas illa Fortis",...FORTISSTEAL,POT,SMITHLATER,COBADO,SLIME],"",[590,0]],
 jobs("get 700 on Extreme, or 350 on Seasonal"),ALDARIN,TOWN,ore(". Keep it"),SMELT,bits(1),kourend(1)],
 [["Power up",[
  "Back to the Gemstone Crab. Read your tomes",
  [[47,101],"Combat level 50 and total level 250 come along the way"],
- [[84],"Get 60 Ranged"],
- ...RED,
- CROSSBOW],"Short on coins? Vote, or sell spare loot at a general store.",[60,0,9000]],
+ [[84],"Get 61 Ranged"]],"Level 61 is for a rune crossbow, at the end of this part.",[45,0,9000]],
 STRONG,TRAPS,CHOP,AUBURN,CATHERBY]]};
 // XP rate by mode; Seasonal goes up with tasks done.
 const RATE={regular:()=>100,veteran:()=>20,extreme:()=>5,seasonal:n=>n<50?4:n<100?8:n<300?12:n<500?16:25};
@@ -505,8 +506,8 @@ mid:["Learn the game and get your first gear.","Quick trips first. Then the pyra
 slow:["Learn the game and get your first gear.","Quick trips, for fast points and perks.","Small jobs that sit close together.","Train a few skills and get your first big gear."]};
 // Ironman notes, shared by the page and the part 1 posters. Checked against the home shops' ironmanRestricted items.
 const IRON=[["Jewellery Shop","It only sells you the amulet of accuracy. Buy these somewhere else instead."],
-["Melee Store has","ring of dueling (770), ring of recoil (540), amulet of strength (1,215), phoenix necklace (2,430) and amulet of glory (87,052)."],
-["Magic Store has","amulet of magic (900). Amulets of power and defence you'll have to make yourself."],
+["Melee Store has","ring of dueling, ring of recoil, amulet of strength, phoenix necklace and amulet of glory."],
+["Magic Store has","amulet of magic. Amulets of power and defence you'll have to make yourself."],
 ["Food","You can't buy tuna, swordfish or shark, but your Guide book gives you lots of free sharks. Lobster, monkfish, karambwan and pizza are fine to buy."],
 ["Loot","Do at least half the damage to a monster, or you won't get its drop. Group Ironmen don't need to."],
 ["Seasonal groups","Use the Seasonal route."],
