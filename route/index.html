@@ -28,7 +28,7 @@ progress::-webkit-progress-bar{background:#2a1d45}progress::-webkit-progress-val
 label{display:flex;gap:12px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid #35264f;cursor:pointer}label:hover{background:#251a3d}
 input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:#a970ff}label span{flex:1}label b{color:#eec26a}
 label em,.tp em{font-style:normal;color:#bdb0d8}input:checked~span{color:#8f82ab;text-decoration:line-through}
-.run{margin:12px 0}.run b{color:#eec26a}h2 i{display:block;font:700 15px/1.4 "Atkinson Hyperlegible",Arial,sans-serif;color:#c9a6ff;letter-spacing:0}
+.run{margin:12px 0}.run b{color:#eec26a}
 summary{font-weight:700;color:#eec26a;cursor:pointer;min-height:32px}#ironlist p{margin-top:10px}#ironlist b{color:#c9a6ff}
 #jump{width:100%;margin-top:10px;min-height:44px;padding:6px}
 .part{margin:34px 0 0;text-align:center}.part p{color:#bdb0d8;margin-top:6px}
@@ -41,7 +41,7 @@ summary{font-weight:700;color:#eec26a;cursor:pointer;min-height:32px}#ironlist p
 <div id="bar"><div><span id="count" aria-live="polite"></span><span id="next"></span></div><progress id="pr" max="100" aria-label="Points done"></progress><button id="jump">Go to my next step</button></div>
 <main id="list"></main>
 <div class="stop"><h2>Spend your points as you go</h2><p style="margin-top:8px">Buy perks that connect to your Oath, and stick to one colour. 10 combat perks (or 8 skilling perks) in your colour opens your Vow. It costs 1,000 points, or 800 on Seasonal.</p></div>
-<div class="end"><p>Times and numbers with "about" are rough. They count the fighting, skilling, running and teleports.</p><button id="reset">Clear my ticks</button></div></div>
+<div class="end"><p>Numbers with "about" are rough. They change with your XP mode.</p><button id="reset">Clear my ticks</button></div></div>
 <script>
 const $=i=>document.getElementById(i);
 const MODES={regular:["Regular","fast","100x XP. Levels fly by, so go for the big Thieving points."],
@@ -61,11 +61,10 @@ $("pr").max=pts(all);$("pr").value=pts(d);
 document.querySelectorAll("[data-stop]").forEach((e,k)=>{const a=ids(L[k]),n=a.filter(i=>S.done.includes(i)).length;e.classList.toggle("done",n==a.length);e.querySelector("small").textContent=n==a.length?"Done!":`${n} of ${a.length}`});return d.length}
 function draw(){const m=MODES[S.mode];let before=0;
 $("modes").innerHTML=Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" aria-pressed="${k==S.mode}">${v[0]}</button>`).join("");$("note").textContent=m[2];
-const partMins=p=>{let d=ROUTES[m[1]].slice(0,p).flat().flatMap(ids).length;return ROUTES[m[1]][p].reduce((t,s)=>{const x=mins(s,S.mode,d);d+=ids(s).length;return t+x},0)};
 const parts=ROUTES[m[1]],starts=parts.map((p,i)=>parts.slice(0,i).flat().length),sum=p=>pts(p.flatMap(ids)),head=(t,p)=>`<div class="part"><h2>${t}</h2><p>${p}</p></div>`;
-$("list").innerHTML=flat().map((s,k)=>{const[h,rows,tip]=s;const rate=RATE[S.mode](before),t=about(mins(s,S.mode,before));
+$("list").innerHTML=flat().map((s,k)=>{const[h,rows,tip]=s;const rate=RATE[S.mode](before);
 const b=rows.map(r=>{if(typeof r=="string")return`<p class="tp">${fill(r,rate)}</p>`;before+=r[0].length;return`<label><input type="checkbox" data-i="${r[0]}" ${has(r[0])?"checked":""}><span>${fill(r[1],rate)}</span><b>+${pts(r[0])}</b></label>`}).join("");
-const p=starts.indexOf(k);return(p<0?"":head(`Part ${p+1}`,`${sum(parts[p]).toLocaleString("en")} ${p?"more ":""}points. ${PARTS[m[1]][p]} Takes about ${hours(partMins(p))}.`))+`<section class="stop" data-stop><div class="hd"><b class="n">${k+1}</b><h2>${h}<i>about ${t} min</i></h2><small></small></div>${b}${tip?`<p class="tip">${tip}</p>`:""}</section>`}).join("");stats()}
+const p=starts.indexOf(k);return(p<0?"":head(`Part ${p+1}`,`${sum(parts[p]).toLocaleString("en")} ${p?"more ":""}points. ${PARTS[m[1]][p]}`))+`<section class="stop" data-stop><div class="hd"><b class="n">${k+1}</b><h2>${h}</h2><small></small></div>${b}${tip?`<p class="tip">${tip}</p>`:""}</section>`}).join("");stats()}
 $("modes").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.mode=b.dataset.m;save();draw();document.querySelector(`[data-m=${S.mode}]`).focus()};
 $("list").onchange=e=>{const a=e.target.dataset.i.split(",").map(Number);S.done=S.done.filter(i=>!a.includes(i));if(e.target.checked)S.done.push(...a);save();stats()};
 $("jump").onclick=()=>{const i=[...document.querySelectorAll("#list input")].find(e=>!e.checked);if(i){i.closest("label").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});i.focus({preventScroll:true})}};

@@ -1,10 +1,11 @@
 // The road to 5,000 points: one list, used by the posters (poster.html) and the web page (web/index.html).
 // ROUTES.fast = Regular, ROUTES.mid = Veteran and Group, ROUTES.slow = Seasonal and Extreme. Each is a list of parts, and a part is a list of stops.
-// A stop is [title, rows, tip, [fixed seconds, seconds of XP grinding at 1x]]; mins() turns the last one into minutes.
+// A stop is [title, rows, tip, [fixed seconds, seconds of XP grinding at 1x, the same but with an XP tome running]].
+// The times are for planning only (check.ps1 prints them). Players never see them.
 // A step is [[league task ids], "text"]; a plain string is a "go here" line. {xp/each word} becomes "about N word" at the
 // player's XP rate on the web page, and is dropped on the posters. check.ps1 checks ids, tiers and totals.
-const M=[1200,479,935,1112,740,741,742,1046,1047,526,527,528,1199,588,587,206,201,477,478,734,834,544,1372,542,543,820,821,818,934,410,261,1308,1286,1288,1023,1021,396,1002,958,1195,1234,1240,1052,853,1144,1146,64,178,63,885,886,925,605,714,725,692,825,815,765,766,761,80,81,82,83,84,767,397,413,416,418,420,47,48,100,101,102,103,21,19,205,602,603,601,604,207,208,209,216,210,203,204,72,870,299,163,1193,1093,763,1128,764,1113,760,398,772,1022,267,1376,270,1253,855,1044,1009,65,66,1396,1172,265,278,6,586,776,777,778,266,722,1181,782,5,466,7,476,467,452,451,89,90,91];
-const H=[592,224,769,85,768,1173,86,1159,770,771,221,223,225,612,779,780];
+const M=[1200,479,935,1112,740,741,742,1046,1047,526,527,528,1199,588,587,206,201,477,478,734,834,544,1372,542,543,820,821,818,934,410,261,1308,1286,1288,1023,1021,396,1002,958,1195,1234,1240,1052,853,1144,1146,64,178,63,885,886,925,605,714,725,692,825,815,765,766,761,80,81,82,83,84,767,397,413,416,418,420,47,48,100,101,102,103,21,19,205,602,603,601,604,207,208,209,216,210,203,204,72,870,299,163,1193,1093,763,1128,764,1113,760,398,772,1022,267,1376,270,1253,855,1044,1009,65,66,1396,1172,265,278,6,586,776,777,778,266,722,1181,782,5,466,7,476,467,452,451,89,90,91,202,263,271,272,279,762,854,884,920,921,1003,1050,1145,1349];
+const H=[592,224,769,85,768,1173,86,1159,770,771,221,223,225,612,779,780,833];
 const X=[87,88,1386,1443,133];
 const pts=a=>a.reduce((s,i)=>s+(X.includes(i)?200:H.includes(i)?80:M.includes(i)?30:10),0);
 const HOME=["Free points at home",[
@@ -12,14 +13,16 @@ const HOME=["Free points at home",[
  [[444],"Open League Tasks (the orb by your minimap)"],
  [[1420],"Take your first Oath. It's free"],
  [[1421],"Turn your Sapling orb into a weapon and wield it"],
- [[1423],"Open the Battle Pass (same orb)"],
+ [[1423],"Open the Battle Pass (same orb). Claim the free level 1 reward"],
  [[1424],"Look up any monster in the Drop Viewer"],
  [[1444],"Open your profile and wear a title"],
  [[732],"Turn your run off, then back on"],
- [[1],"Vote with ::vote"],
+ [[1],"Vote with ::vote. You get coins and XP tomes for it"],
  [[692],"Swap your noted tuna at the bank and eat one"],
  [[824],"Go in the house portal. You already own a house"],
- [[825],"In your house, turn on building mode and build a Parlour (1,000 coins)"]],"",[300,0]];
+ [[825],"In your house, turn on building mode and build a Parlour (1,000 coins)"],
+ "Type ::guide and claim your Guide book rewards: 100 sharks and some Tomes of Experience"],
+ "Don't read your tomes yet. Each one gives 50% more XP for 15 minutes, so save them for the big training stops.",[330,0]];
 const TOUR=["The teleport tour",[
  "Points just for showing up. Open your Teleports menu",
  [[1422,605],"Cities: Kourend"],
@@ -27,23 +30,34 @@ const TOUR=["The teleport tour",[
  [[729],"Cities: Nardah. Open the bank"],
  [[730],"Cities: Lletya. Open the bank"],
  [[1189],"Cities: Land's End. Open the bank"],
- [[728],"Misc: Lunar Isle. Open the bank"],
  [[717],"Cities: Mos Le Harmless"],
+ [[1170],"Cities: Piscatoris. Find Arnold, just north. Pick \"Nothing, I just came to chat\""],
+ [[728],"Misc: Lunar Isle. Open the bank"],
+ [[847],"Misc: Waterbirth Island. Pick up the snape grass to the north"],
  [[716],"Skilling: Farming: Harmony Island"],
  [[715,448],"Skilling: Agility: Gnome Course. Run one lap"],
+ [[1171],"Use the spirit tree next to the course. Travel to the Tree Gnome Village"],
  [[1190],"Bosses: Chambers of Xeric. Open the bank"],
- [[1322],"Wilderness: Ferox Enclave. It's safe inside"],
+ [[949],"Minigames: Party Room. Put any item in the chest"],
  [[714],"Dungeons: Brimhaven Dungeon"],
  [[713],"Dungeons: Taverley Dungeon"],
+ [[1322],"Wilderness: Ferox Enclave. It's safe inside"],
+ [[852],"Go in The Old Nite, the pub there. Order the 2-coin beer"],
+ [[731],"Wilderness: Mage Bank. Open the bank. It's safe inside too"],
  "Bank your stuff, then pop in and out of these two",
  [[1008],"Dungeons: Kalphite Hive"],
  [[725],"Skilling: Runecrafting: Abyss"],
- [[600],"Cast Home Teleport from your spellbook"]],
- "Monsters attack you in the Kalphite Hive and the Abyss. Teleport out right away. Hardcore Ironmen: skip them.",[390,0]];
-const BASICS=["Learn the basics",[
- "From your bank: shears, knife, tinderbox. Then Cities: Lumbridge",
+ [[600],"Cast Home Teleport from your spellbook"],
+ [[1426],"Click Tasks completed in League Tasks. Claim your free rewards"]],
+ "Monsters attack you in the Kalphite Hive and the Abyss. Teleport out right away. Hardcore Ironmen: skip them.",[540,0]];
+// The start of "Learn the basics" is the same for everyone. Slow modes get the 28 pouches for free on the way to level 10.
+const basics=(pouches,anchovies,time)=>["Learn the basics",[
+ "From your bank: shears, knife, tinderbox. Then Cities: Lumbridge. Buy a pot at the general store (1 coin)",
  [[758,77],"Pickpocket a Man or Woman"],
+ ...pouches,
  [[78,79],"Keep going until level 10 Thieving{1154/8 pickpockets}"],
+ [[57],"Kill a rat"],
+ [[56],"Kill a frog, in the swamp to the south-west"],
  "Training: Chickens",
  [[54],"Kill a chicken"],
  [[18],"Bury 6 bones. Keep 1 more for later"],
@@ -51,17 +65,24 @@ const BASICS=["Learn the basics",[
  [[2],"Chop some logs. Get about 5"],
  [[464],"Burn one of them"],
  [[474],"Use your knife on one to make arrow shafts"],
- "Shear a sheep in the field to the west, then go home",
+ "Shear a sheep in the field to the west. Then go north-west to the windmill",
+ [[821],"Pick wheat, put it in the hopper at the top of the windmill, then fill your pot at the bottom"],
+ "Go home",
  [[822],"Spin the wool at the spinning wheel"],
  [[823],"Have the Sawmill operator make a plank"],
- [[539,541],"Net shrimps, then anchovies at level 15 Fishing{2411/10 shrimps}"],
+ anchovies?[[539,541],"Net shrimps, then anchovies at level 15 Fishing{2411/10 shrimps}"]:[[539],"Net about 10 shrimps"],
  [[554,815],"Cook shrimps on the range. Get 5 in a row without burning"],
- [[813],"Burn some food. It will happen on its own!"]],"",[420,2240]];
-const FORTIS=["A walk around Fortis",[
+ [[813],"Burn some food. It will happen on its own!"]],"Check ::guide now and then. It gives you more tomes and sharks as you go.",time];
+const POUCHES=[[772],"Let 28 coin pouches pile up, then open them all at once"];
+const fortis=later=>["A walk around Fortis",[
  "Buy a ring of dueling at the Melee Store (770 coins)",
  [[886],"Rub it and pick Fortis Colosseum"],
+ [[923],"Go inside and talk to a Gladiator"],
  "Bring your bones, shears, a bucket and coins. Cities: Civitas illa Fortis",
  [[885],"You get this one for teleporting in"],
+ [[691],"Buy an onion from Cobado in the market and eat it"],
+ [[200],"Buy an iron dagger at the Blacksmith (35) and wield it"],
+ ...later,
  [[406],"Buy a moon-lite and a stew at The Flaming Arrow. Drink the moon-lite"],
  [[386],"Pet Xolo the dog, near the temple"],
  [[841],"Give the dog your bones"],
@@ -76,64 +97,325 @@ const FORTIS=["A walk around Fortis",[
  "Run north to Ortus Farm",
  [[388],"Milk a Dairy Buffalo with your bucket"],
  [[389],"Shear an alpaca"],
- [[399],"Kill a buffalo"]],"",[480,0]];
+ [[399],"Kill a buffalo"]],"",[later.length>1?580:540,0]];
+const LATER=["Blacksmith, for later: steel platebody (2,000), adamant platebody and platelegs (23,040)",
+ "Floria's Fashion, for later: white apron and red cape (2 each). It's south-west of the teleport"];
+const meet=helm=>[
+ [[242],"Cities: Port Sarim. A seagull at the docks"],
+ [[243],"A thief, just west of there"],
+ [[248],"Cities: Al Kharid. A warrior in the palace"],
+ "Cities: Edgeville",
+ [[1317],"Buy a team cape from Richard, north of the bank (50). Hop over the Wilderness ditch, put it on, hop back"],
+ [[256],"A barbarian, in the village to the south"],
+ ...(helm?["Helmet Shop in that village, for later: bronze full helm (44) and adamant full helm (3,520)"]:[]),
+ [[253],"Training: Rock Crabs. A Rock Crab"],
+ [[250],"Training: Yaks. A yak"],
+ [[1193],"Training: Sand Crabs. Kill 5"]];
+const MEET=["Meet the monsters",["Easy kills, one of each. Teleport, kill, leave",...meet(1)],"",[330,0]];
 const FORTISSTEAL=[
- "Cities: Civitas illa Fortis",
- [[767,397],"Steal from the Spice stall. One steal, two tasks!"],
  [[420],"Pickpocket a Citizen 10 times in a row"],
  [[413],"Pickpocket Wealthy citizens until you get a house key"],
  [[418],"Right-click Oli and pick Check. Your first tip is free, and tells you which house to rob"],
  [[416],"Use a key on that house. Take 25 valuables, then leave by the window before the owner is back"]];
-const QUICKSTEALS=["Quick steals",[
- "Six easy ones, 30 points each. Cities: Rellekka",
+const SPICE=[[767,397],"Steal from the Spice stall. One steal, two tasks!"];
+const KNIGHTS20=[[398],"Pickpocket 20 Knights of Varlamore"];
+const STEALS6=[
+ "Cities: Rellekka",
  [[763],"Steal from the Fish stall, right by the teleport"],
- [[1128],"Steal the bell off the dairy cow, east of town"],
+ [[1128],"Steal the bell off the dairy cow, east of town"]];
+const STEALS7=[
  "Cities: Keldagrim. The stalls are on the east side of the city",
  [[1113],"Steal from the Crafting stall until you get a chisel"],
  [[764],"Steal from the Crossbow stall next to it"],
  "Cities: Draynor Village",
- [[760],"Pickpocket a Master Farmer"],
- "Cities: Civitas illa Fortis",
- [[398],"Pickpocket 20 Knights of Varlamore"]],"",[300,0]];
+ [[760],"Pickpocket a Master Farmer"]];
+const EASYSTEALS=["Easy steals",[
+ "Your Thieving is high enough for all of these now. One steal each, 30 points a time",
+ "Cities: Ardougne. The stalls are in the market",
+ [[765],"Fur stall"],
+ [[766],"Silver stall"],
+ ...STEALS6,
+ [[249],"Kill a rooster, near the cow"],
+ ...STEALS7],"",[300,0]];
 const GOAT=[[247],"Kill a billy goat, to the south-west"];
-const BIGGER=["Rob bigger targets",[
- "Bring food. Cities: Pollnivneach",
- [[772],"Pickpocket Menaphite Thugs. Let 28 coin pouches pile up, then open them all"],
- [[769,85],"Rob 50 thugs in total, and get level 70 Thieving{288199/137.5 thugs for the level}"],
- "Rob thugs until level 75{472794/137.5 thugs}. On the way out, stop at Cities: Nardah",
- [[1022],"Turn a prayer on for a few seconds, then pray at the statuette in town"],
- GOAT,
- "Cities: Ardougne",
- [[768],"At level 75, steal from the Gem stall"],
- "Skilling: Agility: Gnome Course",
- [[1173],"Pickpocket gnomes until you get a king worm"],
- [[86],"Keep robbing gnomes until level 80{775647/198.5 gnomes}. They only hit 1s"]],"",[430,51930]];
-const KILLS=[
- "Minigames: Pyramid Plunder",
- [[1009],"Kill a crocodile. They're right outside"],
- "Dungeons: Kalphite Cave",
- [[267],"Run west and kill a Kalphite Guardian"],
- "Cities: Tzhaar City",
- [[1376],"Kill any TzHaar"],
- "Training: Suqahs",
- [[270],"Kill a Suqah"],
- "Training: Elf Camp",
- [[1253],"Kill an elf"],
- "Cities: Darkmeyer",
- [[1044],"Kill a Vyrewatch Sentinel. They attack you first"],
- [[855],"Pet Frank, the friendly bloodveld to the north"],
- "Cities: Shilo Village",
- [[1396],"Run north to the Paramaya Inn. Pay Kaleb upstairs for a bed (35 coins)"],
- "Buy a mithril spear at the Fortis Blacksmith (845) and an iron mace from Flynn in Falador (63). Then Skilling: Mining: Al-Kharid",
- [[65,58],"Kill a scorpion with the spear"],
- [[66],"Kill 5 scorpions with the mace"]];
+const NARDAH=["Cities: Nardah",
+ [[1022],"Turn a prayer on for a few seconds, then pray at the statuette in town. It fills your run energy too"]];
 const DRAGONS=["Here be dragons",[
  "Buy an anti-dragon shield at the Melee Store (2,588) and wear it. Then Dungeons: Corsair Cove Dungeon",
  [[1172],"Climb the ladder next to you. That's the Myths' Guild. Then climb back down"],
  [[265],"Kill a blue dragon, to the south"],
  [[19],"Bury its bones"],
  [[278],"Kill a black dragon, further south"]],"Dragon fire kills fast without the shield. Hardcore Ironmen: skip the black dragon.",[270,0]];
-const MASTER=["Master thief",[
+const wild=(way,time)=>["Dragons and the Wilderness",[
+ "Buy an anti-dragon shield at the Melee Store (2,588) and wear it. Bring sharks. Dungeons: Corsair Cove Dungeon",
+ [[1172],"Climb the ladder next to you. That's the Myths' Guild. Then climb back down"],
+ [[265],"Kill a blue dragon, to the south"],
+ [[19],"Bury its bones"],
+ "Kill another blue dragon and keep its bones. Go home, fill your run energy and bank your coins",
+ ...way,
+ [[832,833],"Run west through the gate, then south to the Chaos Temple. Use the dragon bones on its altar. Two tasks!"],
+ [[279],"Keep running south to the green dragons. Kill one, then teleport home"]],
+ "Dragon fire kills fast without the shield. Other players can attack you in the Wilderness, so only bring what you can lose. Hardcore Ironmen: skip the Wilderness.",time];
+const DUNGEON=[
+ "Now one loop on foot. Skilling: Agility: Wilderness Agility Course",
+ [[1349],"Run east and take the stairs down to the Deep Wilderness Dungeon"],
+ [[75],"Kill a chaos dwarf"],
+ [[255],"Kill a fire giant, further in"],
+ "Go back up the stairs"];
+const QUICK=[
+ [[270],"Training: Suqahs. Kill a Suqah"],
+ [[1093],"Training: Ice Trolls. Kill a runt"],
+ [[1376],"Cities: Tzhaar City. Kill any TzHaar"],
+ [[272],"Bosses: Dagannoth Kings. Kill a Dagannoth, right where you land"],
+ [[271],"Kill a Wallasalki, a few steps west"],
+ [[244],"Bosses: God Wars Dungeon. Shoot an Icefiend, right by the teleport"],
+ "Bosses: Yama. You land at the bottom of the Chasm of Fire, not in the fight",
+ [[1219],"Talk to the Voice of Yama"],
+ [[263],"Kill a black demon. They're all around you"],
+ [[1220],"Ride the hanging cage lift up, then back down"]];
+const QUICKTIP="Monsters attack you at the Dagannoth Kings, God Wars and Yama teleports. Kill, then leave. Hardcore Ironmen: skip those three.";
+const SHILO=["Cities: Shilo Village",
+ [[1396],"Run north to the Paramaya Inn. Pay Kaleb upstairs for a bed (35 coins)"]];
+const CHICKEN=["Skilling: Mining: Varrock Mine. Mine 1 clay and keep it",
+ [[1003],"Kill the Evil Chicken, in the chicken coop just south-east of the mine"]];
+const BRIM=["Cities: Brimhaven",
+ [[245,1370],"Kill a snake, to the west. Two tasks!"],
+ [[845],"Pick a pineapple, to the south"]];
+const ORYX=["Minigames: Hunter Guild",[[410],"Walk west, past the dark cave. Shoot an oryx, but finish it off with a melee weapon"]];
+const GUARDIAN=["Dungeons: Kalphite Cave",[[267],"Run west and kill a Kalphite Guardian"]];
+const PIRATE=["Skilling: Farming: Harmony Island",[[260],"Kill a zombie pirate"]];
+const ELF=["Elf land",[
+ "Bring sharks, a tinderbox, a log, your white apron and your red cape. Misc: Isafdar",
+ [[1284],"Talk to Ilfeen, right by the teleport"],
+ [[1307],"Jump over the pile of leaves on the path south-west. It's a trap, so it can hurt"],
+ [[63],"Kill the 5 rabbits just past it"],
+ [[1247,690,814],"Wear the apron, cook a rabbit on a fire, then eat it. Three tasks!"],
+ "Cities: Lletya",
+ [[839],"Buy purple dye from the Seamstress (6) and use it on your red cape"],
+ [[261],"Go out through the trees, to the north-west. Kill a dire wolf"],
+ [[1253],"Training: Elf Camp. Kill an elf"],
+ [[258,1248],"Dungeons: Iorwerth Dungeon. Kill a moss giant, to the north-east. Two tasks!"],
+ [[1286],"Cities: Prifddinas. Go upstairs in the Tower of Voices, in the middle of the city. Ring all 8 bells"]],"",[430,0]];
+const desert=bandit=>[
+ "Use your clay on water to make soft clay. Buy a monk's robe at the Melee Store (18) and wear it",
+ [[1023],"Training: Bandit Camp. The bandits hate your robe. Let one attack you"],
+ ...bandit,
+ ...NARDAH,GOAT,
+ "Cities: Pollnivneach",
+ [[1034],"Take the magic carpet at the south end of town to Sophanem. Bring coins"],
+ [[1021],"Shape a pot with your soft clay on the potter's wheel in Sophanem. Keep it"]];
+const PYRAMID=[
+ "Minigames: Pyramid Plunder. Bring a lockpick and sharks",
+ [[1009],"Kill a crocodile. They're right outside"],
+ "Read a tome. Then try the pyramid's 4 doors until you find the Guardian mummy. He starts it",
+ [[773],"At 21 Thieving, open the big golden chest in room 1"],
+ [[774],"At 31, the golden chest in room 2"],
+ [[775],"At 41, the golden chest in room 3"],
+ [[776],"At 51, the golden chest in room 4"]];
+const PYRTIP="Loot the urns in the two highest rooms you can open. That's the fastest Thieving XP around. Out of time? Just go in again.";
+const SMITHLATER="Blacksmith, for later: adamant scimitar (2,560), mithril spear (845), bronze platebody (160) and platelegs (80)";
+const COBADO="Cobado, for later: raw herring, raw chicken and raw swordfish (91 in total)";
+const SLIME="Trader at the east dock, for later: bucket of slime (2), glassblowing pipe (5), and 13 each of buckets of sand and soda ash (5 each)";
+const POT=[[396],"Bake your pot in the pottery oven"];
+const jobs=feathers=>["Odd jobs",[
+ "Cities: Darkmeyer",
+ [[1052],"Buy the 130-coin vyre noble top, legs and shoes from the Seamstress, north of the teleport. Wear all three"],
+ [[855],"Pet Frank, the friendly bloodveld just south of the shop"],
+ "Bring your 3 raw foods from Cobado, feathers (3 each, "+feathers+"), your bow, and red spiders' eggs from the Herblore Shop (5,000). Cities: Port Sarim",
+ [[946,246,948],"Shoot the Black Knight through the bars of the jail, to the south. Three tasks!"],
+ "Buy an eye of newt from Betty (3) and a raw sardine from Gerrant (10)",
+ [[951],"Run west to Malignius Mortifer. Ask about his clothes, then ask what happens if you kill him and take them"],
+ "Skilling: Agility: Gnome Course",
+ [[853],"Use the herring on the Grand Tree's door, to the north"],
+ "Cities: Ardougne. Walk south to the Tower of Life and go down to the basement",
+ [[1146],"South-west symbol: raw chicken and raw swordfish. Kill the Swordchick"],
+ [[1144],"North-east symbol: feather and eye of newt. Kill the Newtroost"],
+ [[1145],"South-east symbol: raw sardine and red spiders' eggs. Kill the Spidine"],
+ "Skilling: Farming: Ardougne Herb Patch. The Ranging Guild is just north",
+ [[722],"Go in the Ranging Guild (40 Ranged)"],
+ [[1181],"Pay the Competition Judge 200 coins and score 250 on the targets"],
+ [[477],"Buy arrow shafts (1) and 150 iron arrowtips (2) from Dargaud there. Add feathers to shafts until level 15 Fletching{2411/1 arrows}, then make 150 iron arrows"]],
+ "The guards in Darkmeyer hit hard. Buy, pet, leave. Hardcore Ironmen: skip Darkmeyer. Ironmen can't buy the eggs, so skip the Spidine.",[655,0,193]];
+const ALDARIN=["A trip to Aldarin",[
+ "Bring your adamant scimitar. Minigames: Mastering Mixology",
+ [[884],"Go up to the roof of the building. Ask Meztlan \"What do you do around here?\""],
+ [[920],"Ask the vineyard foreman for work, just west of there. Pick 4 ripe vines, then hand him the full barrel"],
+ [[921],"Climb the windmill to the south. Put your adamant scimitar in the nest at the top. Log out and in, then search it. It's a cake!"]],"",[300,0]];
+const TOWN=["Around town",[
+ "Cities: Falador",
+ [[838],"Buy an iron mace from Flynn (63). Then get a haircut a few doors west (1,000)"],
+ "Buy 20 iron darts at the Ranged Store. Training: Chickens",
+ [[64],"Set your darts to Rapid. Kill 3 chickens within 6 seconds"],
+ [[66],"Kill 5 chickens with the mace"],
+ "Skilling: Mining: Al-Kharid. Bring your mithril spear",
+ [[58,65],"Shoot a scorpion until it's nearly dead. Finish it off with the spear. Two tasks!"],
+ "Mine 1 copper and 1 tin. Then Cities: Al Kharid",
+ [[524],"Smelt a bronze bar at the furnace, just west of the teleport"],
+ [[206],"Buy black platelegs from Louie, to the east (1,920). Wear them"],
+ [[201],"Wear your bronze platebody, platelegs and full helm"]],"",[270,0]];
+const STAR=[[592],"Open the Events tab and teleport to the Shooting Star. It shows the Mining level you need. Mine it once. Too low? Come back when it's smaller"];
+const ore=keep=>["Ore and a star",[
+ "Buy a steel pickaxe at the Tools Store (212). Read a tome. Skilling: Mining: Al-Kharid",
+ [[585],"Mine copper. At level 6, use your steel pickaxe"],
+ [[588],"At 15 Mining, mine 50 iron ore"+keep],
+ [[587],"At 20 Mining, mine 10 silver ore"],
+ STAR],"",[450,0,482]];
+const SMELT=["Smelt and smith",[
+ "Use the same tome. Bring your iron ore. Mine some copper and tin too, for your first 15 levels",
+ [[525],"At 15 Smithing, smelt iron at the Al Kharid furnace. Keep 1 iron ore for later"],
+ [[528],"At 20 Smithing, turn 10 iron bars into 150 iron arrowtips at an anvil"],
+ "Buy more iron ore (25 each) and 2 coal at Skilling: Smithing: Blast Furnace. Smith until level 33{13803/37.5 bars}"],"",[130,0,4930]];
+const bits=steel=>["Swamps and ghosts",[
+ "Buy a chisel at the Tools Store (25). Cities: Al Kharid. Melt your sand and soda ash at the furnace, then blow beer glasses until 15 Crafting{2411/37.5 glasses}",
+ "Cities: Mort'Ton. Myre, ochre and bark snails are to the south-west",
+ [[1039],"Kill a snail. Kill one of each colour and take the shells"],
+ [[1042],"Use your chisel on a shell"],
+ [[1050],"Make all 3 snelms. Wear each one"],
+"Bring bones, your bucket of slime"+(steel?", a pot, 1 iron ore and 2 coal":" and a pot")+". Skilling: Farming: Port Phasmatys Herb Patch. Walk east",
+ [[834],"Go in the Ectofuntus temple. Grind your bones upstairs, then worship with the bonemeal and slime"],
+ [[1040],"Walk through the barrier south of the temple, into Port Phasmatys. It's free"],
+ ...(steel?[[[526,1047],"At 30 Smithing, smelt a steel bar at the furnace in town. Two tasks! Keep the bar"]]:[])],"",[380,0,525]];
+const kourend=steel=>["A day in Kourend",[
+ "Dungeons: Giants' Den",
+ [[1195,254,55],"Kill a hill giant, a moss giant and a fire giant. Three tasks!"],
+ ...(steel?["Cities: Kourend. The anvil is in the south-west corner of the castle",
+ [[527,1199],"At 33 Smithing, smith your steel bar into steel bolts. Two tasks!"]]:[]),
+ "Cities: Hosidius",
+ [[1200],"Steal from the Fruit stall next to you until you get a golovanova fruit top (about 50 steals)"],
+ "Bring a spade and 40 coins. Cities: Arceeus. The minecart is to the north-east",
+ [[1237],"Ride the minecart to Kourend Woodland"],
+ [[1192],"Kill a barbarian, just south of the stop"],
+ [[1240],"Ride on to Hosidius West. Dig up 25 saltpetre, to the south-east"],
+ "Skilling: Farming: Guild",
+ [[854],"Run south-west to Ket'sal K'uk. Do the Headbang emote there"]],
+ "Two long runs here. Drink from the pool at home first.",[steel?595:560,0]];
+const FLAX=["Cities: Camelot",
+ [[842],"Pick 6 flax in the field to the south"],
+ [[850],"Click a beehive, just east of the flax. The bees sting you"],
+ [[844],"Pick some wheat in the field near Catherby, to the east"]];
+const RAT=["Bosses: Scurrius",[[870,1425],"Click Invocations on the broken bars and switch on Plump Rats. Go in and win. Two tasks!"]];
+const MOLE=[[299],"Bosses: Giant Mole. Bring a spade, dig on a mole hill, and beat it"];
+const CROSSBOW=[[225],"61 Ranged: rune crossbow (38,643)"];
+const ALCH=["Buy 1 nature, 1 law and 4 fire runes",
+ [[602,603],"Cast Low Level Alchemy on your steel platebody"],
+ [[604],"Cast Varrock Teleport"]];
+const gear=red=>["The shopping trip",[
+ "Buy it, put it on, get points. Shops are at home",
+ [[199],"Staff of air (2,560)"],
+ [[207],"Mithril scimitar (1,040)"],
+ [[208],"Adamant dart, just one (360)"],
+ [[209],"Rune dart, just one (720)"],
+ [[216],"Yew shortbow (1,200)"],
+ [[45,224],"Magic shortbow (2,600). Wear it and use its special attack"],
+ [[203],"Blue d'hide body, chaps and vambraces (10,008)"],
+ ...red,
+ [[205],"Wear your steel platebody"],
+ [[202],"Wear your adamant full helm, platebody and platelegs"],
+ ...ALCH],"Use the magic shortbow from now on. Everything dies about twice as fast.",[150,0]];
+const RED=[[[204],"Red d'hide body, chaps and vambraces (13,980)"]];
+const crab=(goals,also,time)=>["Your big level up",[
+ "Cities: Ardougne",
+ [[759],"Steal bread from the Baker's stall"],
+ [[80],"Keep stealing until level 20 Thieving{3316/16 steals}"],
+ "Buy 6 iron arrows, better arrows, and air and mind runes. Then Training: Gemstone Crab",
+ "Read a Tome of Experience now. Read another when it runs out",
+ [[408],"Chop any tree near the crab"],
+ [[53],"Shoot your 6 iron arrows"],
+ [[46,100],"Fight the crab until combat level 25"],
+ [[869],"Be there when the crab digs away (every 10 minutes)"],
+ ...goals,also],
+ "This is the biggest training stop. After it, you can fly through the rest.",time];
+
+const TRAPSHOP=["Buy a butterfly net, 2 butterfly jars and 5 bird snares from Imia at the guild, for later (about 50 coins)"];
+const STRONG=["You're strong now",["Bring your best bow and sharks",...GUARDIAN,
+ "Dungeons: Corsair Cove Dungeon. Wear your anti-dragon shield",
+ [[278],"Kill a black dragon, at the south end"],
+ ...PIRATE,...RAT,MOLE],"Hardcore Ironmen: skip the black dragon.",[770,0]];
+const TRAPS=["Set some traps",[
+ "Bring the net, jars and snares you bought. Skilling: Hunter: Feldip Hills",
+ [[733,736,1141],"Snare 5 crimson swifts, to the east. Three tasks!"],
+ "Cities: Rellekka. Walk north-east to the snow",
+ [[737,734],"Snare 15 cerulean twitches, the blue birds. Two tasks!"],
+ [[1112],"At 25 Hunter, catch sapphire glacialis, the blue butterflies. Keep going until level 35{14564/34 butterflies}"],
+ [[741,740],"Catch a snowy knight, the white butterfly. Two tasks!"],
+ "Bring a rope and a small fishing net. Cities: Canifis",
+ [[742,1046],"Walk south-east. Catch a swamp lizard with a net trap on a young tree. Two tasks!"],
+ [[257],"Kill the werewolf near there"]],"Read a tome for this one. Drink from the pool at home first.",[1100,0,3855]];
+const CHOP=["Chop and fletch",[
+ "Buy a steel axe at the Tools Store (112). Bring a knife, and parts for more iron arrows (Dargaud at the Ranging Guild sells them). Skilling: Woodcutting: Seers Village",
+ [[4],"Chop oaks with your steel axe until level 30{13363/37.5 logs}. Keep 30 oak logs"],
+ [[475],"At 20 Fletching, cut 4 oak shortbows. Need levels? Make more iron arrows"],
+ [[478],"At 24 Fletching, cut 25 oak stocks. Keep 1 oak log"],
+ "Chop 5 willow logs, a short walk north",
+ [[479],"At 35 Fletching, cut 4 willow shortbows. Keep 1 willow log"]],"",[240,0,4450]];
+const AUBURN=["Auburn Valley",[
+ "Bring a knife, 1 oak log, 1 willow log, all 8 bows, and a cup of tea from The Flaming Arrow (1). Cities: Civitas illa Fortis. Fly to Auburnvale with Renu",
+ [[935],"Find a totem site. Build a willow totem, carve the 3 animals you see there, then add your 4 willow bows"],
+ [[934],"Do the same at another site with the oak log and oak bows"],
+ [[924],"Drink your tea in the valley, outside the town"],
+ [[932],"Find a beautiful rock, log or stump and pick Admire"],
+ [[931],"Step on the trail an ent leaves behind it"],
+ [[930],"When an ent has visited your totem, claim your offerings"]],"",[510,0]];
+const CATHERBY=["Around Catherby",[...FLAX,
+ "Bring a big fishing net (75). Skilling: Fishing: Catherby",
+ [[542,543],"At 23 Fishing, catch 20 mackerel and 10 cod. Same net, two tasks!"]],"",[280,0,2628]];
+const PART1=(pouch,anch,time,goals,also,ctime,red)=>[HOME,TOUR,basics(pouch,anch,time),fortis(LATER),MEET,crab(goals,also,ctime),gear(red)];
+const around=traps=>["Around the map",[...SHILO,...BRIM,...ORYX,...traps,...CHICKEN],"",[255+20*traps.length,0]];
+const ROUTES={
+fast:[[HOME,TOUR,basics([],1,[530,2240]),fortis(["Buy a steel platebody there too (2,000), for later"])],
+[["Steal everything",[
+ "Cities: Ardougne",
+ [[759],"Steal bread from the Baker's stall"],
+ [[80],"Keep stealing until level 20 Thieving{3316/16 steals}"],
+ [[81],"Silk stall until level 35{17936/24 steals}"],
+ [[765,82,83],"Fur stall until level 50{78927/36 steals}"],
+ [[766],"Silver stall, once"],
+ [[84],"Fur stall until level 55{65303/36 steals}. Then rob Knights of Ardougne until level 60"],
+ [[761],"Rob 50 Knights in total. Go to level 65{282792/84.3 Knights from level 55}"],
+ "Cities: Civitas illa Fortis",SPICE,...FORTISSTEAL],"",[570,36572]],
+["Get strong",[
+ "Buy 6 iron arrows at the Ranged Store. Then Training: Gemstone Crab",
+ "Read a Tome of Experience now. Read another when it runs out",
+ [[408],"Chop any tree near the crab"],
+ [[53],"Shoot your 6 iron arrows"],
+ [[46,47],"Fight the crab until combat level 50"],
+ [[100,101],"Total level 250 comes along the way"],
+ [[869],"Be there when the crab digs away (every 10 minutes)"],
+ "Dungeons: Edgeville Dungeon, then run south-west",
+ [[55],"Kill a Hill Giant"],
+ [[21],"Bury big bones to 43 Prayer{50339/15 big bones}. Turn on Protect from Melee"]],
+ "Before you leave the crab, get 60 Ranged, 40 Magic, 40 Defence and 20 Attack. You need them for the next stop.",[150,0,64500]],
+["The shopping trip",[
+ "Buy it, put it on, get points. Shops are at home",
+ [[199],"Staff of air (2,560)"],
+ [[207],"Mithril scimitar (1,040)"],
+ [[208],"Adamant dart, just one (360)"],
+ [[209],"Rune dart, just one (720)"],
+ [[216],"Yew shortbow (1,200)"],
+ [[45,224],"Magic shortbow (2,600). Wear it and use its special attack"],
+ [[210],"Mystic gloves (6,000)"],
+ [[203],"Blue d'hide body, chaps and vambraces (10,008)"],
+ ...RED,
+ [[205],"Wear your steel platebody"],
+ ...ALCH],"",[150,0]],
+["Easy kills, first bosses",["Teleport, kill one, leave",...meet(0),"Then two easy bosses. Bring sharks",...RAT,MOLE],"",[700,0]],
+["Quick steals",[
+ "Six easy ones, 30 points each",...STEALS6,...STEALS7,
+ "Cities: Civitas illa Fortis",KNIGHTS20],"",[300,0]],
+["Rob bigger targets",[
+ "Bring sharks. Cities: Pollnivneach",
+ [[772],"Pickpocket Menaphite Thugs. Let 28 coin pouches pile up, then open them all"],
+ [[769,85],"Rob 50 thugs in total, and get level 70 Thieving{288199/137.5 thugs for the level}"],
+ "Rob thugs until level 75{472794/137.5 thugs}",
+ ...NARDAH,GOAT,
+ "Cities: Ardougne",
+ [[768],"At level 75, steal from the Gem stall"],
+ "Skilling: Agility: Gnome Course",
+ [[1173],"Pickpocket gnomes until you get a king worm"],
+ [[86],"Keep robbing gnomes until level 80{775647/198.5 gnomes}. They only hit 1s"]],"",[430,51930]],
+["Quick points",["Teleport, do one thing, leave. Bring your bow and sharks",...QUICK,...SHILO],QUICKTIP,[385,0]]],
+[DRAGONS,
+["Master thief",[
  "Cities: Ardougne",
  [[1159],"Rob the Hero until level 82{435019/275 times}"],
  "Cities: Darkmeyer",
@@ -143,366 +425,91 @@ const MASTER=["Master thief",[
  [[87],"Keep robbing elves until level 90{2087738/353 elves}. Open your pouches, they're worth about 300 coins each"],
  "Cities: Tzhaar City",
  [[1386],"Rob TzHaar-Hur until you get an uncut diamond"]],
- "The guards in Darkmeyer (Vyrewatch Sentinels) hit hard. Rob people away from them, and use Protect from Melee if you have it. Hardcore Ironmen: skip the vyres.",[260,56330]];
-const PLUNDER=["Pyramid Plunder",[
+ "The guards in Darkmeyer (Vyrewatch Sentinels) hit hard. Rob people away from them, and use Protect from Melee if you have it. Hardcore Ironmen: skip the vyres.",[260,56330]],
+["Pyramid Plunder",[
  "Rob elves until level 91{556499/353 elves}. Then Minigames: Pyramid Plunder",
+ [[1009],"Kill a crocodile. They're right outside"],
  "Try the pyramid's 4 doors until you find the Guardian mummy. He starts it",
  [[773,774,775],"Open the big golden chest in rooms 1, 2 and 3"],
  [[776,777,778],"Do the same in rooms 4, 5 and 6"],
  [[779],"Room 7 chest"],
  [[780],"Room 8 chest"]],
- "You get 5 minutes, so skip the urns and go chest to chest. Bring a lockpick and food. Ran out of time? Just go again.",[720,8695]];
-const MEET=[
- [[57],"Cities: Lumbridge. A rat"],
- [[56],"A frog, in the swamp south-west of there"],
- [[242],"Cities: Port Sarim. A seagull at the docks"],
- [[243],"A thief, just west of there"],
- [[248],"Cities: Al Kharid. A warrior in the palace"],
- [[256],"Cities: Edgeville. A barbarian, in the village to the south"],
- [[253],"Training: Rock Crabs. A Rock Crab"],
- [[250],"Training: Yaks. A yak"],
- [[1193],"Training: Sand Crabs. Kill 5"]];
-const STEAL=["Steal everything",[
- "The biggest points of part 1. Cities: Ardougne",
- [[759],"Steal bread from the Baker's stall"],
- [[80],"Keep stealing until level 20 Thieving{3316/16 steals}"],
- [[81],"Silk stall until level 35{17936/24 steals}"],
- [[765,82,83],"Fur stall until level 50{78927/36 steals}"],
- [[766],"Silver stall, once"],
- [[84],"Fur stall until level 55{65303/36 steals}. Then rob Knights of Ardougne until level 60"],
- [[761],"Rob 50 Knights in total. Go to level 65{282792/84.3 Knights from level 55}"],
- ...FORTISSTEAL],"",[570,36572]];
-const CRAB=[
- "Buy 6 iron arrows at the Ranged Store. Then Training: Gemstone Crab",
- [[408],"Chop any tree near the crab"],
- [[53],"Shoot your 6 iron arrows"],
- [[46,47],"Fight the crab until combat level 50"],
- [[100,101],"Total level 250 comes along the way"],
- [[869],"Be there when the crab digs away (every 10 minutes)"],
- "Dungeons: Edgeville Dungeon, then run south-west",
- [[55],"Kill a Hill Giant"]];
-const CRABTIP="Before you leave the crab, get 60 Ranged, 40 Magic, 40 Defence and 20 Attack. You need them for the next stop.";
-const SHOPPING=["The shopping trip",[
- "Buy it, put it on, get points. About 41k coins. Shops are at home",
- [[199],"Staff of air (2,560)"],
- [[207],"Mithril scimitar (1,040)"],
- [[208],"Adamant dart, just one (360)"],
- [[209],"Rune dart, just one (720)"],
- [[216],"Yew shortbow (1,200)"],
- [[45,224],"Magic shortbow (2,600). Wear it and use its special attack"],
- [[210],"Mystic gloves (6,000)"],
- [[203],"Blue d'hide body, chaps and vambraces (10,008)"],
- [[204],"Red d'hide body, chaps and vambraces (13,980)"],
- "Buy 1 nature rune and bring 3 fire runes. Then go to Civitas illa Fortis, to the Blacksmith",
- [[200],"Iron dagger (35)"],
- [[205],"Steel platebody (2,000)"],
- [[602,603],"Take the platebody off and cast Low Level Alchemy on it"]],"",[380,0]];
-const FIGHTS=["Easy kills, first bosses",[
- "Teleport, kill one, leave",...MEET,
- "Then two easy bosses. Bring food",
- [[1426],"First, claim your free rewards: click Tasks completed in League Tasks"],
- [[870],"Beat Scurrius, the rat boss (Bosses menu)"],
- [[299],"Beat the Giant Mole (Bosses menu)"]],"",[850,0]];
-const TRIPS=["Quick points",["Teleport, do one thing, leave. Bring food",...KILLS],"",[700,0]];
-const ELF=[
- "Bring food, a tinderbox and a log. Misc: Isafdar",
- [[1284],"Talk to Ilfeen, right by the teleport"],
- [[1307],"Jump over the pile of leaves on the path south-west. It's a trap, so it can hurt"],
- [[63],"Kill the 5 rabbits just past it"],
- [[1247,690],"Cook a rabbit on a fire, then eat it. Two tasks!"],
- "Cities: Lletya. Go out through the trees, to the north-west",
- [[261],"Kill a dire wolf"]];
-const PRIF=[
- "Cities: Prifddinas",
- [[1286],"Go upstairs in the Tower of Voices, in the middle of the city. Ring all 8 bells"],
- [[1288],"Steal from the Silver stall until you get a tiara (about 20 steals)"]];
-const BANDITS=[
- "Buy a monk's robe at the Melee Store (18) and wear it. You also need 1 soft clay: mine clay at Skilling: Mining: Varrock Mine, then use it on water. Training: Bandit Camp",
- [[1023],"The bandits hate your robe. Let one attack you"]];
-const CARPET=[
- "Cities: Pollnivneach",
- [[1034],"Take the magic carpet at the south end of town to Sophanem. Bring coins"],
- [[1021],"Shape a pot with your soft clay on the potter's wheel in Sophanem. Keep it"]];
-const GIANTS=[
- "Dungeons: Giants' Den",
- [[1195,254],"Kill a hill giant, a moss giant and a fire giant. Two tasks!"]];
-const LIBRARY=[
- "You need a spade and 40 coins for this. Cities: Hosidius",
- [[1200],"Steal from the Fruit stall next to you until you get a golovanova fruit top (about 50 steals)"],
- "Cities: Arceeus. The library is to the north-west",
- [[1233,1234],"Ask someone which book they want, find it on the shelves and hand it over. Do that 10 times"],
- "Walk north-east of the library to the minecart",
- [[1237],"Ride the minecart to Kourend Woodland"],
- [[1192],"Kill a barbarian, just south of the stop"],
- [[1240],"Ride on to Hosidius West. Dig up 25 saltpetre, to the south-east"]];
-const DARKSHOP=[[1052],"Buy the 130-coin vyre noble top, legs and shoes from the Seamstress, north of the teleport. Wear all three"];
-const JOBS=[
- "Cities: Civitas illa Fortis",
- [[396],"Bake your pot in the pottery oven"],
- "Buy a raw herring, raw chicken and raw swordfish from Cobado there (91 in total). Bring a feather and your bow. Cities: Port Sarim",
- [[946],"Shoot a prisoner through the bars of the jail, to the south"],
- "Buy an eye of newt from Betty (3 coins). Then Skilling: Agility: Gnome Course",
- [[853],"Use the herring on the Grand Tree's door, to the north"],
- "Cities: Ardougne. Walk south to the Tower of Life and go down to the basement",
- [[1146],"Put the chicken and swordfish on the south-west symbol. Kill the Swordchick"],
- [[1144],"Put the feather and eye of newt on the north-east symbol. Kill the Newtroost"],
- "Skilling: Farming: Ardougne Herb Patch. The Ranging Guild is just north",
- [[722],"Go in the Ranging Guild (40 Ranged)"],
- [[1181],"Pay the Competition Judge 200 coins and score 250 on the targets"]];
-const STAR=[[592],"Open the Events tab and teleport to the Shooting Star. It shows the Mining level you need. Mine it once. Too low? Come back when it's smaller"];
-const KILLS2=[
- "Cities: Brimhaven",
- [[245,1370],"Kill a snake, to the west. Two tasks!"],
- [[845],"Pick a pineapple, to the south"],
- "Cities: Karamja",
- [[1395],"Talk to Luthas and fill his crate with 10 bananas"],
- "Skilling: Farming: Harmony Island",
- [[260],"Kill a zombie pirate"]];
-const DARTS=["Training: Chickens. Bring 20 iron darts",[[64],"Set your darts to Rapid and kill 3 chickens within 6 seconds"]];
-const FISH=[
- "Bring a fly fishing rod (50) and 120 feathers. Cities: Shilo Village. The river is just north",
- [[544],"At 20 Fishing, catch 75 trout. Keep them to cook"],
- [[1372],"At 30 Fishing, catch a salmon in the same spot"]];
-const COOK=[
- "Bring a big fishing net (75). Skilling: Fishing: Catherby",
- [[542,543],"At 23 Fishing, catch 20 mackerel and 10 cod. Same net, two tasks!"],
- [[844],"Pick some wheat in the field to the north"],
- "Cook fish until 39 Cooking{33648/70 trout}. Then Cities: Lumbridge, with a bucket and a pot. Go to the farm and windmill, north-west",
- [[820],"Milk the cow by the windmill. Turn the milk into butter in the farm's dairy churn"],
- [[821],"Pick wheat, put it in the hopper at the top of the windmill, then fill your pot at the bottom"],
- [[818],"Pick a potato in the field. Bake it on a range, then add your butter"]];
-const LAW=["Magic Store: 1 law rune and 1 fire rune. Wear your staff of air",[[604],"25 Magic: cast Varrock Teleport"]];
-const CROSSBOW=[[225],"61 Ranged: rune crossbow (38,643)"];
-const POOL="Long run ahead. Drink from the pool at home first, it fills your run energy.";
-const INN=[[1396],"Run north to the Paramaya Inn. Pay Kaleb upstairs for a bed (35 coins)"];
-const ROUTES={
-fast:[[HOME,TOUR,BASICS,FORTIS,STEAL,
-["Get strong",[...CRAB,[[21],"Bury big bones to 43 Prayer{50339/15 big bones}. Turn on Protect from Melee"]],CRABTIP,[150,64500]],
-SHOPPING,FIGHTS],
-[QUICKSTEALS,BIGGER,TRIPS,DRAGONS,MASTER,PLUNDER,
+ "You get 5 minutes, so skip the urns and go chest to chest. Bring a lockpick and sharks. Ran out of time? Just go again.",[750,8695]],
 ["The big 99",[
- "This is the most points in the whole guide. Cities: Prifddinas",
+ "This is the most points in the whole guide. Read your tomes one after another. Cities: Prifddinas",
  [[88],"Rob elves until level 95{2868727/353 elves from level 91}"],
- [[1443,133],"Rob elves until level 99 Thieving{4262873/353 elves}. Two tasks at once"],
- [[102],"Total level 666 comes along the way"],
- [[103],"Train any low skills until total level 750"]],
- "It's a lot of elves. Take breaks, or do the next stop in between.",[300,111431]],
+ [[1443,133],"Rob elves until level 99 Thieving{4262873/353 elves}. Two tasks at once"]],
+ "It's a lot of elves. Take breaks, or do the next stop in between.",[30,0,111431]],
 ["Spend your coins",[
- "Magic Store: 1 law, 1 fire, 4 earth, 1 death and 1 blood rune (about 1,100). Wear your staff of air",
- [[604],"25 Magic: cast Varrock Teleport"],
+ "Magic Store: 4 earth, 1 fire, 1 death and 1 blood rune. Wear your staff of air",
  [[601],"53 Magic: cast Earth Blast on any monster"],
  [[612],"62 Magic: cast Wind Wave on any monster"],
- "Now the gear, about 135k in total. Buy it as you can afford it",
+ "Now the gear. Buy it as you can afford it",
  CROSSBOW,
  [[223],"70 Ranged: black d'hide body, chaps and vambraces (14,412)"],
  [[221],"60 Attack: dragon dagger (35,225)"],
  [[6],"41 Woodcutting: rune axe (25,630). Chop any tree with it"],
  [[586],"41 Mining: rune pickaxe (21,345). Mine any rock with it"]],
- "Want more? A full rune set (179,500) is +80. Killing 50 elves at the Elf Camp is +80. An Easy clue or a Slayer task is +30.",[240,95420]]]],
-mid:[[HOME,TOUR,BASICS,FORTIS,STEAL,["Get strong",CRAB,CRABTIP,[150,34300]],SHOPPING,FIGHTS],
-[QUICKSTEALS,BIGGER,TRIPS,DRAGONS,MASTER,PLUNDER],
-[["Odd jobs",[...BANDITS,...CARPET,"Cities: Darkmeyer",DARKSHOP,...JOBS],"The guards in Darkmeyer hit hard. Buy, then leave. Hardcore Ironmen: skip Darkmeyer.",[690,0]],
-["Elf land",[...ELF,...PRIF],"",[470,0]],
-["Quick kills and a star",["Skilling: Mining: Al-Kharid. Mine copper, then iron, until level 30 Mining{13363/30 ores}",STAR,...KILLS2,...DARTS],"",[330,2410]],
-["A day in Kourend",[...GIANTS,...LIBRARY],POOL,[930,0]],
-["Fish and cook",[...FISH,...COOK],"",[1110,2628]],
-["Power up",[...LAW,"Buy the crossbow when you can afford it",CROSSBOW],
- "Want more? 95 and 99 Thieving are +600, but they take over an hour and a half. A dragon dagger (60 Attack) is +80. An Easy clue or a Slayer task is +30.",[60,2000]]]],
-slow:[[HOME,TOUR,BASICS,FORTIS,
-["Meet the monsters",["Easy kills, one of each. Teleport, kill, leave",...MEET],"",[350,0]],
-["First levels",[
+ "Want more? A full rune set (179,500) is +80. Killing 50 elves at the Elf Camp is +80. An Easy clue or a Slayer task is +30.",[240,0,95420]]]],
+mid:[PART1([],1,[530,2240],[[[81,82,83,84],"Get 60 Ranged"],[[47,101],"Combat level 50 and total level 250 come along the way"]],"Also get 40 Defence, 25 Magic and 20 Attack",[130,518,25365],RED),
+[["Quick kills",["Bring your bow and sharks. Teleport, kill one, leave",...QUICK,...GUARDIAN],QUICKTIP,[445,0]],
+around([]),
+wild(DUNGEON,[580,0]),
+ELF,
+["Raid the pyramid",[...PYRAMID,
+ [[777],"At 61, the golden chest in room 5"],
+ [[85],"Get level 70 Thieving"],
+ [[778],"At 71, the golden chest in room 6"]],PYRTIP,[165,0,26850]],
+["Into the desert",desert([[[762],"Pickpocket a bandit while you're there"]]),"",[320,0]],
+EASYSTEALS],
+[["Back to Fortis",["Cities: Civitas illa Fortis",SPICE,KNIGHTS20,...FORTISSTEAL,POT,SMITHLATER,COBADO,SLIME],"",[740,0]],
+["Rob bigger targets",[
+ "Bring sharks. Cities: Pollnivneach",
+ [[769,772],"Pickpocket 50 Menaphite Thugs. Let 28 coin pouches pile up once, then open them all. Two tasks!"],
+ "Read a tome. Loot the top two rooms of the pyramid until level 75. Then Cities: Ardougne",
+ [[768],"Steal from the Gem stall"],
+ "Skilling: Agility: Gnome Course",
+ [[1173],"Pickpocket gnomes until you get a king worm"],
+ [[86],"Back to the pyramid. Get level 80 Thieving"],
+ [[779],"At 81, the golden chest in room 7"],
  "Cities: Ardougne",
- [[759],"Steal bread from the Baker's stall"],
- [[80],"Keep stealing until level 20 Thieving{3316/16 steals}"],
- "Buy 6 iron arrows at the Ranged Store. Then Training: Gemstone Crab",
- [[408],"Chop any tree near the crab"],
- [[53],"Shoot your 6 iron arrows"],
- [[46,100],"Fight the crab until combat level 25"],
- [[81],"Get 30 Ranged. Also get 20 Attack, 21 Magic and 5 Defence"],
- [[869],"Be there when the crab digs away (every 10 minutes)"],
- "Dungeons: Edgeville Dungeon, then run south-west",
- [[55],"Kill a Hill Giant"]],"",[150,3818]],
-["Cheap shopping",[
- "Buy it, put it on, get points. Shops are at home",
- [[199],"Staff of air (2,560)"],
- [[207],"Mithril scimitar (1,040)"],
- [[208],"Adamant dart, just one (360)"],
- "Buy 1 nature rune and bring 3 fire runes. Then go to Civitas illa Fortis, to the Blacksmith",
- [[691],"Buy an onion from Cobado in the market and eat it"],
- [[200],"Iron dagger (35)"],
- [[205],"Steel platebody (2,000)"],
- [[602,603],"Take the platebody off and cast Low Level Alchemy on it"]],"",[300,0]],
-["Level up and fight",[
- "Back to the crab. This is the longest wait in the guide, so put a show on",
- [[47],"Get combat level 50"],
- [[82,83],"Get 50 Ranged. Also get 40 Magic and 40 Defence"],
- "Shops at home",
- [[209],"Rune dart, just one (720)"],
- [[216],"Yew shortbow (1,200)"],
- [[45,224],"Magic shortbow (2,600). Wear it and use its special attack"],
- [[210],"Mystic gloves (6,000)"],
- [[203],"Blue d'hide body, chaps and vambraces (10,008)"],
- "Now for some real fights",
- [[1426],"First, claim your free rewards: click Tasks completed in League Tasks"],
- [[947],"Training: Trolls. Kill a mountain troll"],
- [[258],"Dungeons: Brimhaven Dungeon. Kill a moss giant"],
- [[1093],"Training: Ice Trolls. Kill a runt"],
- [[870],"Beat Scurrius, the rat boss (Bosses menu)"],
- [[299],"Beat the Giant Mole (Bosses menu)"],
- [[101],"Reach total level 250"]],"",[790,18400]]],
-[["Easy steals",[
- "Cities: Ardougne. The stalls are all in the market",
- "Silk stall until level 35 Thieving{17936/24 steals}",
- [[765],"Fur stall until level 50{78927/36 steals}"],
- [[766],"Silver stall, once"],
- "Cities: Rellekka",
- [[763],"Steal from the Fish stall, right by the teleport"],
- [[1128],"Steal the bell off the dairy cow, east of town"],
- [[249],"Kill a rooster, near the cow"],
- "Cities: Keldagrim. The stalls are on the east side of the city",
- [[1113],"Steal from the Crafting stall until you get a chisel"],
- [[764],"Steal from the Crossbow stall next to it"],
- "Cities: Draynor Village",
- [[760],"Pickpocket a Master Farmer"]],
- "This is the most stealing you'll do in one go. Bored? Do a later stop, then come back.",[250,11012]],
-["One big Fortis trip",[
- "Bring food. Cities: Civitas illa Fortis",
- [[420],"Pickpocket a Citizen 10 times in a row"],
- [[413],"Pickpocket Wealthy citizens until you get a house key"],
- [[418],"Right-click Oli and pick Check. Your first tip is free, and tells you which house to rob"],
- [[416],"Use a key on that house. Take 25 valuables, then leave by the window before the owner is back"],
- [[398],"Rob Wealthy citizens until level 55{65303/96 times}. Then pickpocket 20 Knights of Varlamore"],
- "Shop here for later. Blacksmith: mithril spear (845), bronze platebody (160), bronze platelegs (80)",
- "Trader at the east dock: bucket of slime (2). The Flaming Arrow: cup of tea (1)",
- "Cities: Ardougne",
- [[761,772],"Rob 50 Knights of Ardougne. Let 28 coin pouches pile up, then open them all. Two tasks!"]],"",[870,3742]],
-["Into the desert",[...BANDITS,
- "Cities: Nardah",
- [[1022],"Turn a prayer on for a few seconds, then pray at the statuette in town. It fills your run energy too"],
- GOAT,...CARPET,
- "Minigames: Pyramid Plunder. Bring a lockpick and food",
- [[1009],"Kill a crocodile. They're right outside"],
- [[773,774,775],"Try the pyramid's 4 doors until you find the Guardian mummy. Open the golden chest in rooms 1, 2 and 3"],
- [[776],"Do the same in room 4 (51 Thieving)"]],"",[760,0]],
-["Odd jobs",["Cities: Darkmeyer",DARKSHOP,
- [[855],"Pet Frank, the friendly bloodveld just south of the shop"],
- ...JOBS],"The guards in Darkmeyer hit hard. Buy, pet, leave. Hardcore Ironmen: skip Darkmeyer.",[590,0]],
-["Elf land",[...ELF,"Training: Elf Camp",[[1253],"Kill an elf"],...PRIF],"",[530,0]],
-["Quick kills",[...KILLS2,
- "Cities: Tzhaar City",
- [[1376],"Kill any TzHaar"],
- "Training: Suqahs",
- [[270],"Kill a Suqah"],
- ...DARTS],"",[370,0]],
-["Your first dragon",[
- "Buy an anti-dragon shield at the Melee Store (2,588) and wear it. Bring good food. Dungeons: Corsair Cove Dungeon",
- [[1172],"Climb the ladder next to you. That's the Myths' Guild. Then climb back down"],
- [[265],"Kill a blue dragon, to the south"],
- [[19],"Bury its bones"]],
- "Dragon fire kills fast without the shield.",[240,0]],
-["Fish and cook",[...FISH,INN,...COOK],"",[1150,2628]]],
-[["Mine, smelt, smith",[
- "Buy a steel pickaxe at the Tools Store (212). Cities: Falador",
- [[838],"Buy an iron mace from Flynn (63). Then get a haircut a few doors west (1,000)"],
- "Skilling: Mining: Al-Kharid",
- [[65,58],"Kill a scorpion with the spear. Two tasks!"],
- [[66],"Kill 5 scorpions with the mace"],
- [[585],"At 6 Mining, use your steel pickaxe. It's faster too"],
- [[588],"Mine 50 iron ore. Mine some copper and tin too{2411/18.7 of each}"],
- [[587],"At 20 Mining, mine 10 silver ore"],
- "Cities: Al Kharid. The furnace is just west of the teleport",
- [[524],"Smelt your copper and tin into bronze bars"],
- [[206],"Buy black platelegs from Louie, to the east (1,920). Wear them"],
- "Cities: Kourend. The anvil is in the south-west corner of the castle",
- [[201],"Smith a bronze full helm. Wear it with your bronze platebody and platelegs"],
- "Smith the rest of your bronze to get level 15. Then Skilling: Blast Furnace. Buy iron ore (25 each) and 2 coal from the Ore Seller",
- [[525],"Smelt iron at any furnace. Keep 1 iron ore and your 2 coal for later"],
- [[528],"At 20 Smithing, turn 10 iron bars into 150 iron arrowtips at an anvil. Keep them!"],
- "Smith more iron until level 33{13803/37.5 bars}",
- STAR],
- "Buying ore is much faster than mining it all.",[960,5900]],
-["Set some traps",[
- "Minigames: Hunter Guild. Buy a butterfly net, 2 butterfly jars and 5 bird snares from Imia, to the west (about 50 coins)",
- [[410],"Walk further west and kill an oryx with a melee weapon"],
- "Skilling: Hunter: Feldip Hills",
- [[733,736,1141],"Snare 5 crimson swifts, to the east. Three tasks!"],
- "Cities: Rellekka. Walk north-east to the snow. You do the rest of this stop there",
- [[737,734],"Snare 15 cerulean twitches, the blue birds. Two tasks!"],
- [[1112],"At 25 Hunter, catch sapphire glacialis, the blue butterflies. Keep going until level 35{14564/34 butterflies}"],
- [[741,740],"Catch a snowy knight, the white butterfly. Two tasks!"]],POOL,[1040,3855]],
-["Swamp and ghosts",[
- "Bring a rope, a small fishing net, your iron ore and 2 coal, the slime, a pot and some bones. Cities: Canifis",
- [[742,1046],"Walk south-east. Catch a swamp lizard with a net trap on a young tree (29 Hunter). Two tasks!"],
- [[257],"Kill the werewolf near there"],
- "Skilling: Farming: Port Phasmatys Herb Patch. Walk east",
- [[834],"Go in the Ectofuntus temple. Grind your bones upstairs, then worship with the bonemeal and slime"],
- [[1040],"Walk through the barrier south of the temple, into Port Phasmatys. It's free"],
- [[526,1047],"At 30 Smithing, smelt a steel bar at the furnace in town. Two tasks! Keep the bar"]],POOL,[500,0]],
-["A day in Kourend",[...GIANTS,
- "Cities: Kourend. Go to the castle anvil",
- [[527,1199],"At 33 Smithing, smith your steel bar into steel bolts. Two tasks!"],
- ...LIBRARY],POOL,[970,0]],
-["Chop, burn, fletch",[
- "Tools Store: steel axe (112) and 1,100 feathers (3 each). Skilling: Fishing: Catherby. Buy 800 iron arrowtips at Hickton's, to the west (2 each)",
- "Now bring a tinderbox and a knife. Skilling: Woodcutting: Seers Village",
- [[4],"Chop oaks with your steel axe until level 30{13363/37.5 logs}. Keep about 35 oak logs"],
- [[465],"At 15 Firemaking, burn an oak log. Keep burning until level 30{13363/60 oak logs}"],
- [[5],"Chop 100 willow logs, a short walk north"],
- [[466],"Burn 100 willow logs"],
- [[475],"At 20 Fletching, cut an oak shortbow. Cut 4 in total and keep them"],
- [[478],"At 24 Fletching, cut 25 oak stocks"],
- [[7],"At 45 Woodcutting, chop 50 maple logs"],
- [[467],"At 45 Firemaking, burn 25 of them"],
- [[476],"Cut spare logs into 1,000 arrow shafts"],
- [[477],"Add feathers, then your iron arrowtips. 150 arrows gets the task, but do them all. It's very fast XP"],
- [[479],"At 35 Fletching, cut a willow shortbow. Cut 4 in total and keep them, plus 1 willow log"],
- [[842],"Pick 6 flax in the field to the south"]],
- "Short on time? This stop is the slowest for its points. You can do it last.",[1950,4500]],
-["Auburn Valley",[
- "Bring a knife, 1 oak log, 1 willow log, all 8 bows and your tea. Cities: Civitas illa Fortis. Fly to Auburnvale with Renu",
- [[934],"Find a totem site. Build an oak totem, carve 3 animals on it, then add your 4 oak bows"],
- [[935],"Do the same at another site with the willow log and willow bows"],
- [[924],"Drink your tea in the valley, outside the town"],
- [[932],"Find a beautiful rock, log or stump and pick Admire"],
- [[931],"Step on the trail an ent leaves behind it"],
- [[930],"When an ent has visited your totem, claim your offerings"]],"",[510,0]],
-["A bit of everything",[
- "Most of these come along on their own",
- [[72],"Finish a Slayer task. Talk to Turael at home. It trains Slayer too"],
- [[163],"Finish an Easy clue scroll. Wealthy citizens and easy monsters drop them"],
- [[178],"Get 5 Collection Log slots. Boss and clue drops count"],
- "Bring a fire talisman (10, Tools Store). Cities: Varrock. Aubury, south-east of the square, teleports you to free essence",
- [[512],"Mine a full bag. Then Skilling: Mining: Al-Kharid, and walk south to the Fire altar. Make fire runes"],
- [[89,90],"Get every skill to level 10"],
- [[91],"Get every skill to level 20"],
- [[449],"Skilling: Agility: Al-Kharid Rooftop. Finish one lap (level 20)"],
- [[102],"Reach total level 666"],
- [[103],"Reach total level 750"]],"Extreme players: level 20 in everything is slow at 5x. It's fine to leave it for later.",[1150,19000]],
-["Power up",[...LAW,
- "The Gemstone Crab gets you the Ranged levels. Buy the gear as you can afford it (about 100k in total)",
- CROSSBOW,
- [[204],"60 Ranged: red d'hide body, chaps and vambraces (13,980)"],
- [[6],"41 Woodcutting: rune axe (25,630). Chop any tree with it"],
- [[586],"41 Mining: rune pickaxe (21,345). Mine any rock with it"]],
- "Want more? A dragon dagger is +80 (60 Attack, 35,225). A full rune set (179,500) is +80 and only needs 40 Defence.",[200,13300]]]]};
+ [[1159],"Pickpocket the Hero"]],PYRTIP,[485,0,26900]],
+jobs("get 300"),ALDARIN,TOWN,ore(""),bits(0),kourend(0),
+["Last bits",[...FLAX,"Bring sharks for this one",...RAT,CROSSBOW],
+ "Want more? 90 Thieving is +200, and 50 elves robbed is +80. A dragon dagger (60 Attack) is +80. A full rune set (179,500) is +80.",[330,0]]]],
+slow:[PART1([POUCHES],0,[515,793],[[[81,82,83],"Get 50 Ranged"]],"Also get 40 Defence, 25 Magic and 20 Attack",[130,518,13190],[]),
+[["Quick kills",["Bring your bow and sharks. Teleport, kill one, leave",...QUICK],QUICKTIP,[431,0]],
+around(TRAPSHOP),
+wild(DUNGEON,[655,0]),
+ELF,
+["Into the desert",desert([]),"",[290,0]],
+["Raid the pyramid",PYRAMID,PYRTIP,[105,0,6500]],
+EASYSTEALS],
+[["Back to Fortis",["Cities: Civitas illa Fortis",...FORTISSTEAL,POT,SMITHLATER,COBADO,SLIME],"",[590,0]],
+jobs("get 700 on Extreme, or 350 on Seasonal"),ALDARIN,TOWN,ore(". Keep it"),SMELT,bits(1),kourend(1)],
+[["Power up",[
+ "Back to the Gemstone Crab. Read your tomes",
+ [[47,101],"Combat level 50 and total level 250 come along the way"],
+ [[84],"Get 60 Ranged"],
+ ...RED,
+ CROSSBOW],"Short on coins? Vote, or sell spare loot at a general store.",[60,0,9000]],
+STRONG,TRAPS,CHOP,AUBURN,CATHERBY]]};
 // XP rate by mode; Seasonal goes up with tasks done.
 const RATE={regular:()=>100,veteran:()=>20,extreme:()=>5,seasonal:n=>n<50?4:n<100?8:n<300?12:n<500?16:25};
 const idsOf=s=>s[1].filter(r=>typeof r!="string").flatMap(r=>r[0]);
-// Minutes for a stop, with `done` tasks finished before it. Built from the server's action speeds, so it's a rough guide.
-const mins=(s,mode,done)=>(s[3][0]+s[3][1]/RATE[mode](done))/60;
-const about=m=>m<10?Math.max(1,Math.round(m)):Math.round(m/5)*5;
-const hours=m=>{const h=Math.round(m/30)/2;return h==1?"1 hour":`${String(h).replace(".5","½").replace(/^0½/,"½")} hours`};
+// Planning only: minutes for a stop, with `done` tasks finished before it. Built from the server's action speeds.
+const mins=(s,mode,done)=>(s[3][0]+(s[3][1]+(s[3][2]||0)/1.5)/RATE[mode](done))/60;
 // One line per part, shown on the web page and the posters.
-const PARTS={fast:["Learn the game and get your first gear.","You need the levels and gear from part 1."],
-mid:["Learn the game and get your first gear.","Stealing gives the most points for your time.","Short trips instead of a long grind to 99."],
-slow:["Learn the game and get your first gear.","Quick trips first, for fast points and perks. Nothing needs more than level 55.","Now train some skills, then get your first big gear."]};
+const PARTS={fast:["Learn the game and grab the free points.","Start stealing, get strong, get gear, then go for quick points.","The big Thieving points."],
+mid:["Learn the game and get your first gear.","Quick trips first. Then the pyramid, for fast Thieving levels.","Use those Thieving levels, then finish with short trips."],
+slow:["Learn the game and get your first gear.","Quick trips, for fast points and perks.","Small jobs that sit close together.","Train a few skills and get your first big gear."]};
 // Ironman notes, shared by the page and the part 1 posters. Checked against the home shops' ironmanRestricted items.
 const IRON=[["Jewellery Shop","It only sells you the amulet of accuracy. Buy these somewhere else instead."],
 ["Melee Store has","ring of dueling (770), ring of recoil (540), amulet of strength (1,215), phoenix necklace (2,430) and amulet of glory (87,052)."],
 ["Magic Store has","amulet of magic (900). Amulets of power and defence you'll have to make yourself."],
-["Food","You can't buy tuna, swordfish or shark. Lobster, monkfish, karambwan and pizza are fine."],
+["Food","You can't buy tuna, swordfish or shark, but your Guide book gives you lots of free sharks. Lobster, monkfish, karambwan and pizza are fine to buy."],
 ["Loot","Do at least half the damage to a monster, or you won't get its drop. Group Ironmen don't need to."],
 ["Seasonal groups","Use the Seasonal route."],
-["Ultimate Ironmen","You can't open banks, so skip the 6 \"Open the bank\" steps. The Tools Store sells most tools, but not shears."]];
-// Which XP modes read which route, for the times on the posters.
+["Ultimate Ironmen","You can't open banks, so skip the 7 \"Open the bank\" steps. The Tools Store sells most tools, but not shears."]];
+// Which XP modes read which route.
 const WHO={fast:["regular"],mid:["veteran"],slow:["seasonal","extreme"]};
